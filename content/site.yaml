@@ -1,0 +1,11 @@
+# Site-wide navigation and contact details
+defaultOpenYear: 2027
+contact:
+  email: sedscelestiasimulations@gmail.com
+socials:
+  - label: X
+    href: "#" # TODO: add X profile URL
+  - label: Instagram
+    href: "#" # TODO: add Instagram URL
+  - label: Github
+    href: "#" # TODO: add GitHub URL
