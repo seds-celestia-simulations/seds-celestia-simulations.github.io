@@ -15,8 +15,8 @@ export function SiteFooter() {
             letterSize={96}
             restSize={64}
             color="var(--green)"
-            block={{ left: 12, top: 17, width: 52, height: 72 }}
-            textBox={{ left: 20, top: 0, width: 400, height: 96 }}
+            box={{ width: 52, height: 72 }}
+            className="pixel-heading-footer"
             style={{ width: '100%', height: 96 }}
           />
         </div>

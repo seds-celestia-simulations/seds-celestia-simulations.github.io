@@ -72,12 +72,15 @@ export function MemberRow({ member, open, hidden, index }: Props) {
           aria-label={label}
           onClick={() => setTrayOpen((v) => !v)}
         >
-          <span ref={pillWrapRef} className="member-name-pill-wrap" aria-hidden="true">
+          <span ref={pillWrapRef} className="member-name-pill-wrap">
             <span className="member-name">{member.name}</span>
             {member.role && (
-              <span className={pillFaded ? 'role-pill-wrap pill-faded' : 'role-pill-wrap'}>
-                <RolePill role={member.role} />
-              </span>
+              <>
+                <span className="sr-only">, </span>
+                <span className={pillFaded ? 'role-pill-wrap pill-faded' : 'role-pill-wrap'}>
+                  <RolePill role={member.role} />
+                </span>
+              </>
             )}
           </span>
         </button>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Bitcount_Prop_Double, IBM_Plex_Mono, Inter } from 'next/font/google'
 import '@/styles/globals.css'
+import { GlyphOffset } from '@/components/layout/GlyphOffset'
 
 const bitcount = Bitcount_Prop_Double({
   weight: '400',
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${bitcount.variable} ${plexMono.variable} ${inter.variable}`}>
       <body>
         {children}
+        <GlyphOffset />
         <script
           dangerouslySetInnerHTML={{
             __html:

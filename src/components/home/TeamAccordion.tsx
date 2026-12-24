@@ -34,8 +34,8 @@ export function TeamAccordion({
           letterSize={96}
           restSize={64}
           color="var(--blue)"
-          block={{ left: 5, top: 0, width: 69, height: 81 }}
-          textBox={{ left: 10, top: 0, width: 264, height: 104 }}
+          box={{ width: 69, height: 81 }}
+          className="pixel-heading-team"
           style={{ width: '100%', height: 104 }}
         />
       </div>
@@ -69,9 +69,8 @@ export function TeamAccordion({
                     if (!open) setOpenYear(year.year)
                   }}
                 >
-                  <span className="year-block" aria-hidden="true" />
-                  <span className="year-text" aria-hidden="true">
-                    {year.year}
+                  <span className="year-label" aria-hidden="true">
+                    <span className="year-text">{year.year}</span>
                   </span>
                   <span className="sr-only">{year.year}</span>
                 </button>

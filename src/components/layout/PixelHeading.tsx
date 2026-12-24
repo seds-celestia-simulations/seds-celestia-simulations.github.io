@@ -1,17 +1,12 @@
 import type { CSSProperties, ElementType } from 'react'
 
-export type PixelBlock = { left: number; top: number; width: number; height: number }
-export type PixelTextBox = { left: number; top: number; width: number; height: number }
-
 type Props = {
   text: string
   as?: ElementType
   letterSize: number
   restSize: number
   color: string
-  block: PixelBlock
-  textBox: PixelTextBox
-  align?: 'bottom' | 'center'
+  box: { width: number; height: number }
   className?: string
   style?: CSSProperties
 }
@@ -22,9 +17,7 @@ export function PixelHeading({
   letterSize,
   restSize,
   color,
-  block,
-  textBox,
-  align = 'bottom',
+  box,
   className,
   style,
 }: Props) {
@@ -34,36 +27,24 @@ export function PixelHeading({
     <Tag
       className={`pixel-heading ${className ?? ''}`}
       aria-label={text}
-      style={{ position: 'relative', margin: 0, ...style }}
+      data-letter-size={letterSize}
+      style={{ margin: 0, ...style }}
     >
       <span
         aria-hidden="true"
-        className="pixel-heading-block"
+        className="pixel-heading-box"
         style={{
-          left: block.left,
-          top: block.top,
-          width: block.width,
-          height: block.height,
+          width: box.width,
+          height: box.height,
           background: color,
-        }}
-      />
-      <span
-        aria-hidden="true"
-        className="pixel-heading-text"
-        style={{
-          left: textBox.left,
-          top: textBox.top,
-          width: textBox.width,
-          height: textBox.height,
-          alignItems: align === 'center' ? 'center' : 'flex-end',
         }}
       >
         <span className="pixel-letter" style={{ fontSize: letterSize }}>
           {first}
         </span>
-        <span className="pixel-rest" style={{ fontSize: restSize }}>
-          {rest}
-        </span>
+      </span>
+      <span aria-hidden="true" className="pixel-rest" style={{ fontSize: restSize }}>
+        {rest}
       </span>
     </Tag>
   )

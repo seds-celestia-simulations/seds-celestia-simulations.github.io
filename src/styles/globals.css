@@ -124,31 +124,51 @@ svg {
 }
 
 .pixel-heading {
+  display: block;
+  white-space: nowrap;
   font-weight: 400;
   line-height: 1;
   margin: 0;
   text-transform: none;
 }
-.pixel-heading-block {
-  position: absolute;
-  z-index: 0;
+.pixel-heading-recent {
+  padding-left: 13px;
 }
-.pixel-heading-text {
-  position: absolute;
-  z-index: 1;
-  display: flex;
-  align-items: baseline;
-  white-space: nowrap;
+.pixel-heading-team {
+  padding-left: 5px;
+}
+.pixel-heading-footer {
+  padding-left: 12px;
+  padding-top: 17px;
+}
+.pixel-heading-list {
+  padding-left: 13px;
+}
+.pixel-heading-card {
+  padding-left: var(--title-left, 16px);
+  padding-top: var(--title-top, 632px);
+}
+.pixel-heading-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
 }
 .pixel-letter {
   font-family: var(--font-bitcount), monospace;
   font-weight: 400;
   line-height: 1;
+  color: var(--fg);
+  display: block;
+  transform: translate(var(--glyph-dx, 0px), var(--glyph-dy, 0px));
 }
 .pixel-rest {
   font-family: var(--font-body);
   font-weight: 700;
   line-height: 1;
+  color: var(--fg);
+  display: inline-block;
+  transform: translateY(var(--glyph-dy, 0px));
 }
 
 /* ---------- Nav ---------- */
@@ -404,6 +424,8 @@ svg {
   .site-footer-social {
     margin-left: 0;
     margin-right: 12px;
+    min-width: 24px;
+    min-height: 24px;
   }
 }
 
@@ -499,31 +521,24 @@ svg {
 }
 .tagline-block {
   display: inline-block;
-  height: 46px;
-  line-height: 46px;
+  height: 47px;
+  line-height: 47px;
+  padding: 0 8px;
   vertical-align: top;
   font-style: italic;
   box-sizing: border-box;
+  background: var(--blue);
 }
 .tagline-orange {
   background: var(--orange);
-  width: 259px;
   font-style: normal;
-  padding: 0 8px;
 }
 .tagline-student {
   background: var(--blue);
-  width: 177px;
-  padding: 0 8px;
 }
 .tagline-wide {
   background: var(--blue);
-  width: 315px;
   margin-left: -8px;
-  padding: 0 8px;
-}
-.tagline-period {
-  font-style: normal;
 }
 .hero-carousel {
   position: absolute;
@@ -710,26 +725,26 @@ svg {
   top: 0;
   width: 20.28%;
   height: 100%;
+  padding-top: 9px;
 }
-.year-block {
-  position: absolute;
-  left: 0;
-  top: 9px;
+.year-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 117px;
   height: 41px;
   background: var(--green);
-  display: block;
+  flex: none;
 }
 .year-text {
-  position: absolute;
-  left: 0;
-  top: 21px;
+  display: block;
   font-family: var(--font-bitcount), monospace;
   font-weight: 400;
   font-size: 48px;
-  line-height: 48px;
+  line-height: 1;
   color: var(--fg);
   white-space: nowrap;
+  transform: translate(var(--glyph-dx, 0px), var(--glyph-dy, 0px));
 }
 .post-group-rows {
   position: absolute;
@@ -764,12 +779,13 @@ svg {
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 24px;
+  line-height: 1.25;
   color: var(--fg);
   right: 23.68%;
   padding-right: 16px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 .post-row-author {
   position: absolute;
@@ -861,6 +877,7 @@ svg {
   top: 0;
   width: 20.28%;
   height: 100%;
+  z-index: 3;
 }
 .year-button {
   position: absolute;
@@ -871,12 +888,6 @@ svg {
   display: block;
   text-align: left;
   cursor: pointer;
-}
-.year-button .year-block {
-  top: 0;
-}
-.year-button .year-text {
-  top: 12px;
 }
 .year-button:focus-visible {
   outline: 2px solid var(--orange);
@@ -2002,17 +2013,11 @@ svg {
     height: auto;
     font-size: 16px;
   }
-  .projects-grid .project-card .pixel-heading-text {
-    transform: scale(0.72);
-    transform-origin: left bottom;
-    left: 12px !important;
-    top: 370px !important;
-    height: 91px !important;
-    width: 360px !important;
-  }
-  .projects-grid .project-card .pixel-heading-block {
+  .projects-grid .project-card .pixel-heading {
     transform: scale(0.72);
     transform-origin: left top;
+    padding-left: 16.667px;
+    padding-top: 549.3px;
   }
   .list-heading {
     height: 72px;
@@ -2061,17 +2066,11 @@ svg {
     height: auto;
     font-size: 16px;
   }
-  .projects-grid .project-card .pixel-heading-text {
-    transform: scale(0.72);
-    transform-origin: left bottom;
-    left: 12px !important;
-    top: 370px !important;
-    height: 91px !important;
-    width: 360px !important;
-  }
-  .projects-grid .project-card .pixel-heading-block {
+  .projects-grid .project-card .pixel-heading {
     transform: scale(0.72);
     transform-origin: left top;
+    padding-left: 16.667px;
+    padding-top: 549.3px;
   }
   .team-page .team-heading {
     padding: 0 16px;

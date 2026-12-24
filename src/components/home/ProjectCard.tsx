@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { PixelHeading } from '@/components/layout/PixelHeading'
 import type { AccentColor } from '@/lib/schema'
@@ -45,15 +46,21 @@ export function ProjectCard({
         )}
       </span>
       <PixelHeading
-        as="h3"
+        as="h2"
         text={project.title}
         letterSize={64}
         restSize={48}
         color={accentVar[project.accent]}
-        block={{ left: blockLeft, top: blockTop, width: 42, height: 57 }}
-        textBox={{ left: 21, top: 611, width: 425, height: 91 }}
-        align="center"
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+        box={{ width: 42, height: 57 }}
+        className="pixel-heading-card"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          '--title-left': `${blockLeft}px`,
+          '--title-top': `${blockTop}px`,
+        } as CSSProperties}
       />
       <span className="project-card-description">{project.description}</span>
     </Link>

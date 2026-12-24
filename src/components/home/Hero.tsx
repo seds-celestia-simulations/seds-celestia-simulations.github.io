@@ -13,6 +13,7 @@ export function Hero({ projects }: { projects: ProjectCardData[] }) {
           </h1>
           <p className="hero-tagline">
             <span className="tagline-line">
+              We’re{' '}
               <span className="tagline-block tagline-orange">Simulations</span>,
             </span>
             <span className="tagline-line">
@@ -22,8 +23,7 @@ export function Hero({ projects }: { projects: ProjectCardData[] }) {
               <span className="tagline-block tagline-wide">computational</span>
             </span>
             <span className="tagline-line">
-              <span className="tagline-block tagline-wide">research team</span>
-              <span className="tagline-period">.</span>
+              <span className="tagline-block tagline-wide">research team</span>.
             </span>
           </p>
         </div>

@@ -36,8 +36,8 @@ export function RecentPosts({
           letterSize={96}
           restSize={64}
           color="var(--orange)"
-          block={{ left: 13, top: 0, width: 61, height: 73 }}
-          textBox={{ left: 19, top: 0, width: 476, height: 100 }}
+          box={{ width: 61, height: 73 }}
+          className="pixel-heading-recent"
           style={{ width: '100%', height: 100 }}
         />
       </div>
@@ -49,10 +49,10 @@ export function RecentPosts({
       <div className="post-groups">
         {years.map((year) => (
           <div className="post-group" key={year} style={{ height: grouped.get(year)!.length * 100 }}>
-            <div className="post-group-year" aria-label={`${year}`}>
-              <span className="year-block" aria-hidden="true" />
-              <span className="year-text" aria-hidden="true">
-                {year}
+            <div className="post-group-year">
+              <span className="sr-only">{year}</span>
+              <span className="year-label" aria-hidden="true">
+                <span className="year-text">{year}</span>
               </span>
             </div>
             <div className="post-group-rows">
