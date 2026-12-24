@@ -8,6 +8,7 @@ const bitcount = Bitcount_Prop_Double({
   subsets: ['latin'],
   variable: '--font-bitcount',
   display: 'swap',
+  adjustFontFallback: false,
 })
 
 const plexMono = IBM_Plex_Mono({
