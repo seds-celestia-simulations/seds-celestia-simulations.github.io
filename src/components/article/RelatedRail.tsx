@@ -3,7 +3,7 @@ import Link from 'next/link'
 export type RelatedItem = {
   slug: string
   title: string
-  author: string
+  author?: string
   tag: string
   color: 'orange' | 'blue' | 'green'
   href?: string
@@ -29,7 +29,7 @@ export function RelatedRail({
           >
             <span className={`related-tag related-tag-${item.color}`}>{item.tag}</span>
             <span className="related-title">{item.title}</span>
-            <span className="related-author">{item.author}</span>
+            {item.author ? <span className="related-author">{item.author}</span> : null}
           </Link>
         ))}
       </div>

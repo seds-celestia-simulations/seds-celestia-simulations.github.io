@@ -16,7 +16,6 @@ export function MemberRow({ member, open, hidden, index }: Props) {
   const [trayOpen, setTrayOpen] = useState(false)
   const [pillFaded, setPillFaded] = useState(false)
   const rowRef = useRef<HTMLDivElement>(null)
-  const identityRef = useRef<HTMLSpanElement>(null)
   const pillWrapRef = useRef<HTMLSpanElement>(null)
 
   const hasLinks = Boolean(member.email || member.github || member.linkedin || member.website)
@@ -28,9 +27,13 @@ export function MemberRow({ member, open, hidden, index }: Props) {
     const row = rowRef.current
     const pill = pillWrapRef.current
     if (!row || !pill) return
+    if (typeof window !== 'undefined' && window.innerWidth <= 639) {
+      setPillFaded(false)
+      return
+    }
     const rowRect = row.getBoundingClientRect()
     const pillRect = pill.getBoundingClientRect()
-    const trayLeft = rowRect.left + 288
+    const trayLeft = rowRect.right - 278
     setPillFaded(pillRect.right > trayLeft)
   }
 
@@ -53,36 +56,44 @@ export function MemberRow({ member, open, hidden, index }: Props) {
       onMouseEnter={onActivate}
       onMouseLeave={() => {
         onDeactivate()
-        setTrayOpen(false)
       }}
       onFocus={onActivate}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) {
           onDeactivate()
-          setTrayOpen(false)
         }
       }}
     >
-      <span
-        ref={identityRef}
-        className="member-identity"
-        title={label}
-        onPointerUp={(e) => {
-          if (e.pointerType === 'mouse') return
-          if (!hasLinks) return
-          setTrayOpen((v) => !v)
-        }}
-      >
-        <span className="sr-only">{label}</span>
-        <span ref={pillWrapRef} className="member-name-pill-wrap" aria-hidden="true">
-          <span className="member-name">{member.name}</span>
-          {member.role && (
-            <span className={pillFaded ? 'role-pill-wrap pill-faded' : 'role-pill-wrap'}>
-              <RolePill role={member.role} />
-            </span>
-          )}
+      {hasLinks ? (
+        <button
+          type="button"
+          className="member-identity"
+          title={label}
+          aria-label={label}
+          onClick={() => setTrayOpen((v) => !v)}
+        >
+          <span ref={pillWrapRef} className="member-name-pill-wrap" aria-hidden="true">
+            <span className="member-name">{member.name}</span>
+            {member.role && (
+              <span className={pillFaded ? 'role-pill-wrap pill-faded' : 'role-pill-wrap'}>
+                <RolePill role={member.role} />
+              </span>
+            )}
+          </span>
+        </button>
+      ) : (
+        <span className="member-identity" title={label}>
+          <span className="sr-only">{label}</span>
+          <span ref={pillWrapRef} className="member-name-pill-wrap" aria-hidden="true">
+            <span className="member-name">{member.name}</span>
+            {member.role && (
+              <span className={pillFaded ? 'role-pill-wrap pill-faded' : 'role-pill-wrap'}>
+                <RolePill role={member.role} />
+              </span>
+            )}
+          </span>
         </span>
-      </span>
+      )}
       {hasLinks && (
         <span className="member-tray" aria-label={`Links for ${member.name}`}>
           {member.email && (

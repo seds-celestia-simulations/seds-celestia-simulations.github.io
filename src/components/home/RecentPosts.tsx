@@ -6,9 +6,18 @@ import { yearOf } from '@/lib/dates'
 type Props = {
   posts: { slug: string; frontmatter: { date: string; title: string; author: string } }[]
   allPostsHref?: string
+  heading?: string
+  headingAs?: 'h1' | 'h2'
+  showAllLink?: boolean
 }
 
-export function RecentPosts({ posts, allPostsHref = '/posts' }: Props) {
+export function RecentPosts({
+  posts,
+  allPostsHref = '/posts',
+  heading = 'Recent posts',
+  headingAs = 'h2',
+  showAllLink = true,
+}: Props) {
   const grouped = new Map<number, typeof posts>()
   for (const post of posts) {
     const y = yearOf(post.frontmatter.date)
@@ -19,11 +28,11 @@ export function RecentPosts({ posts, allPostsHref = '/posts' }: Props) {
   const years = Array.from(grouped.keys()).sort((a, b) => b - a)
 
   return (
-    <section className="recent-posts" aria-label="Recent posts">
+    <section className="recent-posts" aria-label={heading}>
       <div className="recent-heading">
         <PixelHeading
-          as="h2"
-          text="Recent posts"
+          as={headingAs}
+          text={heading}
           letterSize={96}
           restSize={64}
           color="var(--orange)"
@@ -33,9 +42,9 @@ export function RecentPosts({ posts, allPostsHref = '/posts' }: Props) {
         />
       </div>
       <div className="recent-headers" aria-hidden="true">
-        <span style={{ left: 10 }}>Year</span>
-        <span style={{ left: 298 }}>Title</span>
-        <span style={{ left: 1162 }}>Written by</span>
+        <span className="recent-header-year">Year</span>
+        <span className="recent-header-title">Title</span>
+        <span className="recent-header-author">Written by</span>
       </div>
       <div className="post-groups">
         {years.map((year) => (
@@ -61,11 +70,13 @@ export function RecentPosts({ posts, allPostsHref = '/posts' }: Props) {
           </div>
         ))}
       </div>
-      <div className="all-link-strip all-link-strip-posts">
-        <Link href={allPostsHref} className="all-link">
-          All Posts
-        </Link>
-      </div>
+      {showAllLink && (
+        <div className="all-link-strip all-link-strip-posts">
+          <Link href={allPostsHref} className="all-link">
+            All Posts
+          </Link>
+        </div>
+      )}
     </section>
   )
 }

@@ -27,11 +27,14 @@ export function SiteNav() {
             ))}
           </ul>
           <details className="site-nav-mobile">
-            <summary>Menu</summary>
+            <summary>
+              <span className="menu-open-label">Menu</span>
+              <span className="menu-close-label">Close</span>
+            </summary>
             <ul className="site-nav-mobile-list">
               {links.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href}>{l.label}</Link>
+                  <a href={l.href}>{l.label}</a>
                 </li>
               ))}
             </ul>

@@ -31,7 +31,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${bitcount.variable} ${plexMono.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.site-nav-mobile-list a');if(a){var d=a.closest('details');if(d)d.removeAttribute('open')}})",
+          }}
+        />
+      </body>
     </html>
   )
 }

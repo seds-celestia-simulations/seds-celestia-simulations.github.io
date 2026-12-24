@@ -10,9 +10,17 @@ type Props = {
   years: TeamYear[]
   defaultOpenYear: number
   className?: string
+  headingAs?: 'h1' | 'h2'
+  showAllLink?: boolean
 }
 
-export function TeamAccordion({ years, defaultOpenYear, className }: Props) {
+export function TeamAccordion({
+  years,
+  defaultOpenYear,
+  className,
+  headingAs = 'h2',
+  showAllLink = true,
+}: Props) {
   const fallback = years[0]?.year
   const initial = years.some((y) => y.year === defaultOpenYear) ? defaultOpenYear : fallback
   const [openYear, setOpenYear] = useState<number | undefined>(initial)
@@ -21,7 +29,7 @@ export function TeamAccordion({ years, defaultOpenYear, className }: Props) {
     <section className={`team-section ${className ?? ''}`} aria-label="Team">
       <div className="team-heading">
         <PixelHeading
-          as="h2"
+          as={headingAs}
           text="Team"
           letterSize={96}
           restSize={64}
@@ -32,9 +40,9 @@ export function TeamAccordion({ years, defaultOpenYear, className }: Props) {
         />
       </div>
       <div className="team-headers" aria-hidden="true">
-        <span style={{ left: 10 }}>Year</span>
-        <span style={{ left: 298 }}>Core</span>
-        <span style={{ left: 874 }}>Crew</span>
+        <span className="team-header-year">Year</span>
+        <span className="team-header-core">Core</span>
+        <span className="team-header-crew">Crew</span>
       </div>
       <div className="team-blocks">
         {years.map((year) => {
@@ -101,11 +109,13 @@ export function TeamAccordion({ years, defaultOpenYear, className }: Props) {
           )
         })}
       </div>
-      <div className="all-link-strip all-link-strip-members">
-        <Link href="/team" className="all-link">
-          All Members
-        </Link>
-      </div>
+      {showAllLink && (
+        <div className="all-link-strip all-link-strip-members">
+          <Link href="/team" className="all-link">
+            All Members
+          </Link>
+        </div>
+      )}
     </section>
   )
 }
