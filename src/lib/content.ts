@@ -45,7 +45,11 @@ function parseMdxWithSchema<T extends ZodTypeAny>(
   schema: T,
 ): { data: T['_output']; content: string } {
   const parsed = matter(raw)
-  const result = schema.safeParse(parsed.data)
+  const rawData = parsed.data as Record<string, unknown>
+  if (rawData && rawData.date instanceof Date) {
+    rawData.date = rawData.date.toISOString().slice(0, 10)
+  }
+  const result = schema.safeParse(rawData)
   if (!result.success) {
     throw new Error(formatZodError(filePath, result.error))
   }
