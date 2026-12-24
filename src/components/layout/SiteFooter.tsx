@@ -1,27 +1,9 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import YAML from 'yaml'
 import { PixelHeading } from './PixelHeading'
-
-type SiteConfig = {
-  defaultOpenYear?: number
-  contact?: { email?: string }
-  socials?: { label: string; href: string }[]
-}
-
-let cached: SiteConfig | null = null
-
-export function getSiteConfig(): SiteConfig {
-  if (!cached) {
-    const raw = readFileSync(join(process.cwd(), 'content', 'site.yaml'), 'utf8')
-    cached = YAML.parse(raw) as SiteConfig
-  }
-  return cached
-}
+import { getSiteConfig } from '@/lib/content'
 
 export function SiteFooter() {
   const site = getSiteConfig()
-  const email = site.contact?.email ?? 'sedscelestiasimulations@gmail.com'
+  const email = site.contact.email ?? 'sedscelestiasimulations@gmail.com'
   const socials = site.socials ?? []
   return (
     <footer id="find-us" className="site-footer">
