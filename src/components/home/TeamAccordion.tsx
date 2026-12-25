@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { PixelHeading } from '@/components/layout/PixelHeading'
 import { MemberRow } from './MemberRow'
@@ -24,6 +24,41 @@ export function TeamAccordion({
   const fallback = years[0]?.year
   const initial = years.some((y) => y.year === defaultOpenYear) ? defaultOpenYear : fallback
   const [openYear, setOpenYear] = useState<number | undefined>(initial)
+  const anchorRef = useRef<{ el: HTMLElement; top: number } | null>(null)
+
+  const selectYear = (year: number, blockEl: HTMLElement | null) => {
+    if (openYear === year) return
+    if (blockEl) anchorRef.current = { el: blockEl, top: blockEl.getBoundingClientRect().top }
+    setOpenYear(year)
+  }
+
+  useLayoutEffect(() => {
+    const anchor = anchorRef.current
+    if (!anchor) return
+    anchorRef.current = null
+    let raf = 0
+    const stop = () => cancelAnimationFrame(raf)
+    const pin = () => {
+      const delta = anchor.el.getBoundingClientRect().top - anchor.top
+      if (Math.abs(delta) > 0.5) window.scrollBy(0, delta)
+      raf = requestAnimationFrame(pin)
+    }
+    const onTransitionEnd = (e: TransitionEvent) => {
+      if (e.propertyName === 'height') stop()
+    }
+    anchor.el.addEventListener('transitionend', onTransitionEnd)
+    window.addEventListener('wheel', stop, { passive: true, once: true })
+    window.addEventListener('touchstart', stop, { passive: true, once: true })
+    const timeout = window.setTimeout(stop, 600)
+    raf = requestAnimationFrame(pin)
+    return () => {
+      stop()
+      window.clearTimeout(timeout)
+      anchor.el.removeEventListener('transitionend', onTransitionEnd)
+      window.removeEventListener('wheel', stop)
+      window.removeEventListener('touchstart', stop)
+    }
+  }, [openYear])
 
   return (
     <section className={`team-section ${className ?? ''}`} aria-label="Team">
@@ -54,8 +89,8 @@ export function TeamAccordion({
               key={year.year}
               className={`team-block ${open ? 'is-open' : 'is-collapsed'}`}
               style={{ height }}
-              onClick={() => {
-                if (!open) setOpenYear(year.year)
+              onClick={(e) => {
+                if (!open) selectYear(year.year, e.currentTarget)
               }}
             >
               <div className="team-block-year">
@@ -66,7 +101,9 @@ export function TeamAccordion({
                   aria-controls={`team-year-${year.year}`}
                   onClick={(e) => {
                     e.stopPropagation()
-                    if (!open) setOpenYear(year.year)
+                    if (!open) {
+                      selectYear(year.year, e.currentTarget.closest('.team-block') as HTMLElement | null)
+                    }
                   }}
                 >
                   <span className="year-label" aria-hidden="true">
