@@ -2094,3 +2094,24 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Fenced code blocks in article bodies ---------- */
+.article-body pre {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 14px;
+  color: #e6e8e6;
+  background: #000000;
+  border: 1px solid #e6e8e6;
+  padding: 8px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.article-body pre code {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+}

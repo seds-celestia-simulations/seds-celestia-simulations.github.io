@@ -1,19 +1,24 @@
 year: 2025
 core:
-  - name: Core Member 01
-  - name: Core Member 02
-  - name: Very Long Name yessss
-  - name: Core Member 04
-  - name: Core Member 05
-  - name: Core Member 06
-  - name: Core Member 07
-  - name: Core Member 08
+  - name: Aditya Melinkeri
+    role: Lead
+    github: https://github.com/AMVS24
+  - name: Arnav Godbole
+  - name: Dhyan Laad
 crew:
-  - name: Crew Member 01
-  - name: Crew Member 02
-  - name: Crew Member 03
-  - name: Crew Member 04
-  - name: Crew Member 05
-  - name: Crew Member 06
-  - name: Crew Member 07
-  - name: Crew Member 08
+  - name: Akshay Vijaykumar Karuvathil
+    github: https://github.com/Akshay-VK
+  - name: Archit Shanbhag
+    github: https://github.com/arcsh
+  - name: Advay Singh
+  - name: Anvay Shinde
+  - name: Bhuvanesh Reddy
+    github: https://github.com/blxkex
+  - name: Hardik Bisht
+    github: https://github.com/inhumanetrial
+  - name: Harliv Singh
+    github: https://github.com/h-livv
+  - name: Hartaj Singh
+  - name: Nimish Khatavkar
+  - name: Sidhant Khatodia
+  - name: Tanya Bahrani

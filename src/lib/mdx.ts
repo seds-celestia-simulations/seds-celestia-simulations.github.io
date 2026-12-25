@@ -11,6 +11,31 @@ import { RegisterHTMLHandler } from '@mathjax/src/js/handlers/html.js'
 import '@mathjax/src/js/input/tex/base/BaseConfiguration.js'
 import '@mathjax/src/js/input/tex/ams/AmsConfiguration.js'
 import { MathJaxStix2Font } from '@mathjax/mathjax-stix2-font/js/svg.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/accents.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/accents-other.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/arrows.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/calligraphic.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/cyrillic.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/dingbats.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/double-struck.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/enclosed.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/fraktur.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/greek.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/latin.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/latin-b.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/latin-bi.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/latin-i.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/math.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/monospace.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/phonetics.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/sans-serif.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/script.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/shapes.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/stretchy.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/symbols.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/symbols-other.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/upright.js'
+import '@mathjax/mathjax-stix2-font/js/svg/dynamic/variants.js'
 
 type ComponentMap = Record<string, React.ComponentType<any>>
 
@@ -23,6 +48,16 @@ function getConverter() {
     RegisterHTMLHandler(adaptor)
     const tex = new TeX({ packages: ['base', 'ams'] })
     const svg = new SVG({ fontData: MathJaxStix2Font, fontCache: 'none' })
+    // Dynamic SVG font data (calligraphic, double-struck, bold, etc.) ships as
+    // separate modules that register setup callbacks on MathJaxStix2Font.
+    // Apply them directly to the output jax's font instance so prerendering
+    // stays synchronous and does not need MathJax's async file loader.
+    const font = (svg as any).font
+    const dynamicFiles: Record<string, { setup: (f: any) => void }> =
+      (MathJaxStix2Font as any).dynamicFiles ?? {}
+    for (const entry of Object.values(dynamicFiles)) {
+      entry.setup(font)
+    }
     const html = mathjax.document('', { InputJax: tex, OutputJax: svg })
     converter = {
       convert: (source: string, opts: { display: boolean }) =>

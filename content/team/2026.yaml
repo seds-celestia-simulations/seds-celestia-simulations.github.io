@@ -1,9 +1,55 @@
 year: 2026
 core:
-  - name: Core Member One
-  - name: Core Member Two
-  - name: Core Member Three
+  - name: Akshay Vijaykumar Karuvathil
+    role: Lead
+    github: https://github.com/Akshay-VK
+  - name: Archit Shanbhag
+    role: Secretary
+    github: https://github.com/arcsh
+  - name: Advay Singh
+  - name: Anvay Shinde
+  - name: Bhuvanesh Reddy
+    github: https://github.com/blxkex
+  - name: Hardik Bisht
+    github: https://github.com/inhumanetrial
+  - name: Harliv Singh
+    github: https://github.com/h-livv
+  - name: Hartaj Singh
+  - name: Nimish Khatavkar
+  - name: Sidhant Khatodia
+  - name: Tanya Bahrani
 crew:
-  - name: Crew Member One
-  - name: Crew Member Two
-  - name: Crew Member Three
+  - name: Agrima Jain
+  - name: Aniruddh Ganesh
+    github: https://github.com/samajgaya
+  - name: Atharv Sharma
+  - name: Atharva Agarwal
+    github: https://github.com/atharva-agarwal-dev
+  - name: Dhruv Mitna
+    github: https://github.com/Dhruv00000
+  - name: Harshita Singh
+    github: https://github.com/harshiclueless
+  - name: Kanishq Soni
+    github: https://github.com/kanishq19
+  - name: Mayank Melwani
+    github: https://github.com/mayankmelwani
+  - name: Meet Daftary
+    github: https://github.com/loginfast
+  - name: Naren Sreekanteswar
+  - name: Nayan Vaid
+    github: https://github.com/NayanVaid
+  - name: Neha Nethaji
+  - name: Panav Singh
+    github: https://github.com/panav-beep-boop
+  - name: Pavan Murthy
+    github: https://github.com/Pavan-Murthy152
+  - name: Preetham C V
+    github: https://github.com/Preetham-CV
+  - name: Satrajit Bhattacharya
+  - name: Shlok Taparia
+  - name: Vibisha Mulgundmath
+  - name: Vidushi Saxena
+    github: https://github.com/vidushi-saxena-27
+  - name: Yash Begwani
+  - name: Yashodhan Ranadive
+    github: https://github.com/yashodhan-r

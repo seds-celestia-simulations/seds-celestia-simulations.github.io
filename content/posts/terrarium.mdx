@@ -1,0 +1,71 @@
+---
+title: Terrarium
+date: 2026-10-30
+author: Aniruddh Ganesh, Meet Daftary, Yashodhan Ranadive
+team: Simulations
+topics: [Ecosystem, Evolution, Emergence]
+category: { label: Project, color: green }
+summary: Creatures with genes, living and evolving across biomes.
+hero: { type: image, src: /images/posts/terrarium/gene-evolution.webp, alt: Terrarium world and gene graphs }
+---
+
+<Intro>We wanted to observe the behaviours and adaptations that emerge from a world of different biomes, one species of animal, and genes such as size and speed attached to it.</Intro>
+
+## The world
+
+The world is a square 2D grid seen from above, holding trees and creatures, which move cell by cell. Two Perlin maps, temperature and humidity, divide it into four biomes that affect living conditions.
+
+<BiomeGrid />
+
+Trees spawn at start and then at set intervals, scattered according to each biome’s density. They also decay at a rate set by the biome.
+
+## Creatures
+
+Every creature has energy. Moving, hunting, reproducing and simply existing all cost energy; at zero it dies. Eating replenishes it. Its genes are speed, size, vision radius, strength, diet and attack.
+
+**Path finding** is greedy: take the vector to the target and step one unit along its larger component, then repeat.
+
+**Diet** varies continuously from −1 (fully carnivorous) through 0 (omnivorous) to +1 (fully herbivorous).
+
+## Choosing food
+
+A creature sees only within its vision radius and flees predators there. We want carnivores to prefer hunting while keeping every function continuous in the diet gene. So each food source gets an apparent distance, scaled exponentially by diet:
+
+$$
+D_{plant}=D_{actual}\,e^{-k\cdot diet}\qquad D_{prey}=D_{actual}\,e^{k\cdot diet}
+$$
+
+Herbivores see plants as closer than they are and prey as farther; carnivores the reverse. The apparent distance feeds a cost function:
+
+$$
+C_{hunt}=\frac{E_{chase}+E_{fight}}{E_{gain}}
+$$
+
+$$
+\begin{aligned}
+E_{chase} &= D\,c_{move} \\
+t_{fight} &= \frac{E_{max}\,s_{prey}}{A} \\
+E_{fight} &= t_{fight}\,(B_{rest}+B_{attack}) \\
+E_{gain} &= 2\,q_{carcass}\,s_{prey}\,(1-d)
+\end{aligned}
+$$
+
+Here $D$ is distance in tiles, $c_{move}$ energy per tile, $E_{max}$ maximum energy, $s_{prey}$ the prey’s size, $A$ the hunter’s attack, $B_{rest}$ and $B_{attack}$ energy use per second at rest and extra while attacking, $q_{carcass}$ carcass quality and $d$ the hunter’s diet. Lower cost is more attractive, and a hunt is rejected when $E_{chase}+E_{fight}\ge E_{gain}$.
+
+## Kin selection
+
+A survival strategy emerged: be big and slow, gaining attack resistance while saving energy. Then, after birth, the child, born with full energy, would kill its drained parent. We added kin selection: a creature compares a target’s genes with its own using perceptual hashing before deciding to kill.
+
+After this, carnivores grouped together, evolving to be small, fast and agile and hunting in packs.
+
+<Figure caption="Carnivores hunting in packs.">
+  <Shot src="/images/posts/terrarium/packs.webp" alt="Carnivores grouped on the map" />
+</Figure>
+
+## Gene evolution
+
+The graphs show which gene values each creature type settles on over time.
+
+<Figure caption="Population gene evolution.">
+  <Shot src="/images/posts/terrarium/gene-evolution.webp" alt="3D and 2D plots of population genes" />
+</Figure>

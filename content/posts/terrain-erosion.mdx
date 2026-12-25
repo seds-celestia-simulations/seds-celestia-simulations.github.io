@@ -1,0 +1,75 @@
+---
+title: Terrain generation and erosion
+date: 2026-10-29
+author: Shlok Taparia
+team: Simulations
+topics: [Terrain, Erosion, Parallel computing]
+category: { label: Project, color: orange }
+summary: A real-time simulation of how rain reshapes a landscape.
+hero: { type: image, src: /images/posts/erosion/view-3d.webp, alt: Eroded mountain terrain }
+---
+
+<Intro>Soil erosion from rain and flowing water is hard to predict. Over time it carves valleys and river channels. We built a real-time terrain and erosion simulation to show how rainfall, running water and gravity transform a landscape.</Intro>
+
+It shows how terrain evolves, where erosion concentrates, and how sediment is eroded and deposited in mountains. At larger scale, with real geographic and rainfall data, such a model could help assess erosion-prone regions and landslide hazards, inform construction decisions, and compare present terrain with historical data.
+
+## Generating the terrain
+
+We generate 3D terrain with Perlin noise. Several octaves give large mountains with smaller surface variation. The result is smoothed into an island shape, and small random irregularities seed erosion channels.
+
+<Figure caption="Random noise used to add small irregularities.">
+  <Shot src="/images/posts/erosion/noise.webp" alt="Random noise used to add small irregularities." />
+</Figure>
+
+## Rainfall
+
+Thousands of virtual raindrops land at random and move downhill along the local gradient. Inertia keeps some of their previous direction, and their speed changes with slope.
+
+<Figure caption="One drop’s path from its start to a lake.">
+  <Shot src="/images/posts/erosion/droplet-path.webp" alt="One drop’s path from its start to a lake." />
+</Figure>
+
+## Erosion and deposition
+
+Drops pick up and drop sediment depending on speed, slope, water volume and carrying capacity. Fast drops on steep slopes with little load pick up more. As water evaporates, the remaining sediment settles. Sand also slumps when the ground beneath it changes.
+
+```python
+cap = np.maximum(-dh, P.min_slope) * speed * water * P.capacity
+
+# erosion or deposition
+up = dh > 0
+depositing = (sed > cap) | up
+dep = np.where(up, np.minimum(dh, sed), (sed - cap) * P.deposit_rate)
+ero = np.minimum((cap - sed) * P.erode_rate, np.maximum(-dh, 0))
+dep = np.where(depositing, dep, 0.0)
+ero = np.where(depositing, 0.0, ero)
+sed = sed + ero - dep
+eroded += ero.sum()
+
+# accelerate downhill, evaporate, move
+speed = np.sqrt(np.maximum(speed**2 - dh * P.gravity, 0.01))
+water = water * (1 - P.evaporation)
+x, y = xn, yn
+```
+
+## Views
+
+A 2D view highlights water flow and channels; a 3D view shows elevation. A shaded view marks eroded soil in brown and deposited soil in green, and a graph tracks mean height. Controls change the number of raindrops, evaporation rate and more.
+
+<Figure caption="2D view.">
+  <Shot src="/images/posts/erosion/view-2d.webp" alt="2D view." />
+</Figure>
+
+<Figure caption="Change in height: brown eroded, green deposited.">
+  <Shot src="/images/posts/erosion/height-change.webp" alt="Change in height: brown eroded, green deposited." />
+</Figure>
+
+<Figure caption="Mean terrain height over time.">
+  <Shot src="/images/posts/erosion/mean-height.webp" alt="Mean terrain height over time." />
+</Figure>
+
+## Performance
+
+Raindrops are split across threads, each computing changes on a private copy of the terrain; the copies are then combined into the main landscape. One thread runs the physics while the renderer displays results, so changes appear in real time.
+
+Simple rules can produce complex landforms, and this is a base for models driven by real environmental data.

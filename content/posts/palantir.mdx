@@ -1,0 +1,77 @@
+---
+title: Project Palantir
+date: 2026-10-31
+author: Dhruv Mitna, Pavan Murthy, Harliv Singh
+team: Simulations
+topics: [Electromagnetics, FDTD, GPU]
+category: { label: Project, color: blue }
+summary: A 3D view of electromagnetic waves in a closed room.
+hero: { type: image, src: /images/posts/palantir/two-sources.webp, alt: Interfering waves in a cube }
+---
+
+<Intro>Wi-Fi and all our devices run on electromagnetic waves, most of which we cannot see. Project Palantir is a 3D grid simulation that visualises how they propagate in a closed room, with different source geometries and pulses, and how they interact with each other and the walls.</Intro>
+
+It is built with Python, CuPy, PyGame, OpenGL and vertex and fragment shaders. CuPy solves Maxwell’s equations for every cell on the GPU.
+
+## The grid
+
+A Yee grid staggers the fields: electric components sit at edge centres and magnetic components at face centres, matching the geometry of Maxwell’s equations.
+
+## The equations
+
+$$
+\frac{\partial \vec{B}}{\partial t} = -\nabla \times \vec{E}
+$$
+
+$$
+\nabla \times \vec{B} = \mu_0 \vec{J} + \mu_0 \varepsilon_0 \frac{\partial \vec{E}}{\partial t}
+$$
+
+Each field’s change depends on the curl of the other. We stagger time too, the leapfrog scheme: electric fields at $t = 0, \Delta t, 2\Delta t, \ldots$ and magnetic fields at $t = \Delta t/2, 3\Delta t/2, \ldots$
+
+Spatial derivatives use the Finite Difference Time Domain method: forward differences (current and next cell) to update $E$, backward differences (previous and current cell) to update $B$.
+
+$$
+B^{n+1/2} = B^{n-1/2} - \Delta t\,(\nabla \times E^n)
+$$
+
+$$
+E^{n+1} = E^n + \frac{\Delta t}{\varepsilon}\left(\nabla \times H^{n+1/2} - J^{n+1/2}\right)
+$$
+
+## Sources
+
+A source’s current density produces the waves. There are two geometries, current loop and dipole, and three pulses:
+
+- Gaussian pulse: $\sin(\omega t)\, e^{-((t-t_0)/\sigma)^2}$
+- Ramped sine: $\sin(\omega t)\,(1-e^{-t/\tau})$
+- Packet burst: $\sin(\omega t)$ for $t_1 \le t \le t_2$, otherwise 0
+
+Users pick geometry and pulse with the number keys; the source is placed at random.
+
+<Figure caption="Ring source.">
+  <Shot src="/images/posts/palantir/ring.webp" alt="Ring source in the cube" />
+</Figure>
+
+<Figure caption="Dipole source.">
+  <Shot src="/images/posts/palantir/dipole.webp" alt="Dipole source in the cube" />
+</Figure>
+
+<Figure caption="Two sources interfering.">
+  <Shot src="/images/posts/palantir/two-sources.webp" alt="Two interfering sources" />
+</Figure>
+
+## Viewer
+
+The domain is a 100 × 100 × 100 cube, one million cells, coloured by phase. Only cells above 1% of the peak magnitude are drawn, with adjustable opacity for depth. The walls reflect perfectly.
+
+## Limitations
+
+- Every cell is computed each step, which is heavy on the GPU and slows rendering.
+- Only the y-component of the electric field is shown, which fails for a ring in the X–Z plane, where $E_y$ is zero.
+- Placing a new source restarts the simulation, causing a visible lag spike.
+- Sources are placed at random rather than by the user.
+
+## Next
+
+More user control, obstacles with varied permittivity and permeability (for refraction, scattering and diffraction), more source types, other container shapes and more realistic walls. The goal is to simulate Wi-Fi routers and devices in a cluttered room to find better router placement.
