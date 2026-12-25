@@ -81,7 +81,7 @@ export default async function PostPage({
       <ArticleShell
         title={fm.title}
         headings={headings}
-        meta={{ published: fm.date, team: fm.team, topics: fm.topics }}
+        meta={{ published: fm.date, authors: fm.authors, topics: fm.topics }}
         related={related}
         hero={hero}
       >

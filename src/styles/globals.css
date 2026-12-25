@@ -1492,7 +1492,7 @@ mjx-container svg {
 }
 .meta-row {
   display: grid;
-  grid-template-columns: 84px 1fr;
+  grid-template-columns: 72px 1fr;
   column-gap: 12px;
   padding: 18px 0;
   border-top: 1px solid #ffffff33;
@@ -1766,8 +1766,8 @@ mjx-container svg {
     width: auto;
   }
   .meta-row {
-    grid-template-columns: 70px 1fr;
-    column-gap: 8px;
+    grid-template-columns: 72px 1fr;
+    column-gap: 12px;
   }
   .article-title {
     font-size: clamp(32px, 3.06vw, 44px);

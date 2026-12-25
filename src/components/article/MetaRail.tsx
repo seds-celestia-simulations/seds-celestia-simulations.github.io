@@ -2,14 +2,28 @@ import { formatDateUTC } from '@/lib/dates'
 
 export type MetaFields = {
   published?: string
-  team?: string
+  authors?: string[]
+  people?: string[]
   topics?: string[]
 }
 
-export function MetaRail({ published, team, topics }: MetaFields) {
+function NameList({ names }: { names: string[] }) {
+  return (
+    <>
+      {names.map((name, i) => (
+        <span key={`${name}-${i}`} className="meta-topic-line">
+          {name}
+        </span>
+      ))}
+    </>
+  )
+}
+
+export function MetaRail({ published, authors, people, topics }: MetaFields) {
   const rows: { label: string; value: React.ReactNode }[] = []
   if (published) rows.push({ label: 'Published', value: formatDateUTC(published) })
-  if (team) rows.push({ label: 'Team', value: team })
+  if (authors?.length) rows.push({ label: 'Authors', value: <NameList names={authors} /> })
+  else if (people?.length) rows.push({ label: 'People', value: <NameList names={people} /> })
   if (topics && topics.length) {
     rows.push({
       label: 'Topics',

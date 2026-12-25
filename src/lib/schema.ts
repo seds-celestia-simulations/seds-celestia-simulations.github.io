@@ -62,7 +62,7 @@ export const projectFrontmatterSchema = z.object({
   order: z.number(),
   cover: z.string().min(1).optional(),
   year: z.union([z.string().min(1), z.number()]).transform(String).optional(),
-  team: stringList.optional(),
+  people: stringList.optional(),
 })
 export type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>
 

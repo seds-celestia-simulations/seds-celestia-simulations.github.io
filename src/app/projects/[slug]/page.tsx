@@ -65,7 +65,7 @@ export default async function ProjectPage({
       <ArticleShell
         title={fm.title}
         headings={headings}
-        meta={{}}
+        meta={{ people: fm.people }}
         related={related}
         relatedLabel="Related projects"
         hero={hero}
