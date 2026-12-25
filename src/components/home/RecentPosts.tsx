@@ -4,7 +4,7 @@ import { getAllPosts } from '@/lib/content'
 import { yearOf } from '@/lib/dates'
 
 type Props = {
-  posts: { slug: string; frontmatter: { date: string; title: string; author: string } }[]
+  posts: { slug: string; frontmatter: { date: string; title: string; authors: string[] } }[]
   allPostsHref?: string
   heading?: string
   headingAs?: 'h1' | 'h2'
@@ -48,7 +48,7 @@ export function RecentPosts({
       </div>
       <div className="post-groups">
         {years.map((year) => (
-          <div className="post-group" key={year} style={{ height: grouped.get(year)!.length * 100 }}>
+          <div className="post-group" key={year}>
             <div className="post-group-year">
               <span className="sr-only">{year}</span>
               <span className="year-label" aria-hidden="true">
@@ -63,7 +63,13 @@ export function RecentPosts({
                   className="post-row"
                 >
                   <span className="post-row-title">{post.frontmatter.title}</span>
-                  <span className="post-row-author">{post.frontmatter.author}</span>
+                  <span className="post-row-authors">
+                    {post.frontmatter.authors.map((author, i) => (
+                      <span className="post-row-author" key={`${author}-${i}`}>
+                        {author}
+                      </span>
+                    ))}
+                  </span>
                 </Link>
               ))}
             </div>

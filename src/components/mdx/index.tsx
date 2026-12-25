@@ -8,17 +8,21 @@ import { Shot } from './Shot'
 import { BiomeGrid } from './BiomeGrid'
 import { SobelKernels } from './SobelKernels'
 import { Pipeline } from './Pipeline'
+import { FlowStrip } from './FlowStrip'
+import { DualFlow } from './DualFlow'
+import { BranchFlow } from './BranchFlow'
+import { SeqFlow } from './SeqFlow'
+import { Roadmap } from './Roadmap'
+import { InductionRoadmap } from './InductionRoadmap'
+import { KpiGrid } from './KpiGrid'
+import { Callout } from './Callout'
+import { CodeBlock } from './CodeBlock'
+import { Gallery } from './Gallery'
 import { PerceptionTree } from './PerceptionTree'
 import { GateHeatmaps } from './GateHeatmaps'
 import { GateTable } from './GateTable'
 import { GateBars } from './GateBars'
-import { KpiGrid } from './KpiGrid'
-import { Callout } from './Callout'
-import { Roadmap } from './Roadmap'
-import { FlowStrip } from './FlowStrip'
-import { DualFlow } from './DualFlow'
-import { SeqFlow } from './SeqFlow'
-import { InductionRoadmap } from './InductionRoadmap'
+import { LineChart } from './LineChart'
 import { slugifyHeading } from '@/lib/mdx'
 
 function flattenText(node: ReactNode): string {
@@ -55,16 +59,20 @@ export const mdxComponents: Record<string, React.ComponentType<any>> = {
   BiomeGrid,
   SobelKernels,
   Pipeline,
+  FlowStrip,
+  DualFlow,
+  BranchFlow,
+  SeqFlow,
+  Roadmap,
+  InductionRoadmap,
   PerceptionTree,
   GateHeatmaps,
   GateTable,
   GateBars,
   KpiGrid,
   Callout,
-  Roadmap,
-  FlowStrip,
-  DualFlow,
-  SeqFlow,
-  InductionRoadmap,
+  CodeBlock,
+  Gallery,
+  LineChart,
   h2: MdxH2,
 }

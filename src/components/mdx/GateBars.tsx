@@ -1,31 +1,39 @@
 const LABELS = ['F', 'AND', 'XOR', 'OR', 'NAND']
-const START = [0.2, 0.2, 0.2, 0.2, 0.2]
-const END = [0.05, 0.05, 0.8, 0.05, 0.05]
+const START = [0.2, 0.22, 0.18, 0.2, 0.2]
+const END = [0.02, 0.03, 0.9, 0.03, 0.02]
 
-function BarChart({ values, caption }: { values: number[]; caption: string }) {
+function Bars({ title, values }: { title: string; values: number[] }) {
   return (
-    <div style={{ flex: '1 1 200px', minWidth: 200 }}>
-      <div style={{ color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11, marginBottom: 4 }}>{caption}</div>
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 80 }}>
-        {values.map((v, i) => (
-          <div key={i} style={{ flex: 1, height: `${v * 100}%`, background: '#ffffff', minHeight: 2 }} />
+    <div>
+      {title}
+      <svg viewBox="0 0 320 170">
+        {values.map((height, i) => (
+          <g key={i}>
+            <rect
+              x={12 + i * 62}
+              y={140 - height * 120}
+              width="44"
+              height={height * 120}
+              fill={i === 2 && height > 0.5 ? '#ff3f00' : '#0e34a0'}
+            />
+            <text x={34 + i * 62} y="160" textAnchor="middle">
+              {LABELS[i]}
+            </text>
+          </g>
         ))}
-      </div>
-      <div style={{ display: 'flex', gap: 4 }}>
-        {LABELS.map((l, i) => (
-          <span key={l} style={{ flex: 1, textAlign: 'center', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>{l}</span>
-        ))}
-      </div>
+        <path d="M0 140H320" stroke="#e6e8e6" />
+      </svg>
     </div>
   )
 }
 
 export function GateBars() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
-      <BarChart values={START} caption="start" />
-      <BarChart values={END} caption="end" />
-      <div style={{ width: '100%', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>Illustrative.</div>
+    <div className="mdx-component">
+      <div className="mdx-grid mdx-two">
+        <Bars title="start" values={START} />
+        <Bars title="end" values={END} />
+      </div>
     </div>
   )
 }

@@ -47,7 +47,11 @@ function getConverter() {
     const adaptor = liteAdaptor()
     RegisterHTMLHandler(adaptor)
     const tex = new TeX({ packages: ['base', 'ams'] })
-    const svg = new SVG({ fontData: MathJaxStix2Font, fontCache: 'none' })
+    const svg = new SVG({
+      fontData: MathJaxStix2Font,
+      fontCache: 'none',
+      linebreaks: { inline: false },
+    })
     // Dynamic SVG font data (calligraphic, double-struck, bold, etc.) ships as
     // separate modules that register setup callbacks on MathJaxStix2Font.
     // Apply them directly to the output jax's font instance so prerendering

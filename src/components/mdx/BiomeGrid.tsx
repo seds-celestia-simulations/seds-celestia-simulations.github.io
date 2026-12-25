@@ -1,31 +1,23 @@
-const CELLS = [
-  { t: 'low', h: 'low', color: '#e6e8e6', text: '#000000' },
-  { t: 'high', h: 'low', color: '#ff3f00', text: '#ffffff' },
-  { t: 'low', h: 'high', color: '#1a936f', text: '#ffffff' },
-  { t: 'high', h: 'high', color: '#0e34a0', text: '#ffffff' },
+const BIOMES = [
+  { name: 'Grassland', detail: 'low temp, high humidity', color: 'var(--green)', text: '#fff' },
+  { name: 'Rainforest', detail: 'high temp, high humidity', color: 'var(--blue)', text: '#fff' },
+  { name: 'Snowy', detail: 'low temp, low humidity', color: 'var(--fg-soft)', text: '#000' },
+  { name: 'Desert', detail: 'high temp, low humidity', color: 'var(--orange)', text: '#fff' },
 ]
 
 export function BiomeGrid() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', width: '100%' }}>
-      {CELLS.map((c, i) => (
-        <div
-          key={i}
-          style={{
-            aspectRatio: '1 / 1',
-            background: c.color,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: c.text,
-            fontFamily: 'var(--font-plex-mono), monospace',
-            fontSize: 11,
-            border: '1px solid #e6e8e6',
-          }}
-        >
-          {c.t.toUpperCase()} T / {c.h.toUpperCase()} H
-        </div>
-      ))}
+    <div className="mdx-component">
+      <div className="mdx-grid mdx-two">
+        {BIOMES.map((biome) => (
+          <div key={biome.name} style={{ background: biome.color, color: biome.text }}>
+            <b>{biome.name}</b>
+            <br />
+            {biome.detail}
+          </div>
+        ))}
+      </div>
+      <p className="mdx-cap">Temperature →, humidity ↑</p>
     </div>
   )
 }

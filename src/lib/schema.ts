@@ -8,10 +8,19 @@ const isoDate = z
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be YYYY-MM-DD')
   .refine((s) => !Number.isNaN(Date.parse(`${s}T00:00:00Z`)), 'must be a valid calendar date')
 
-export const postFrontmatterSchema = z.object({
+const stringList = z.union([
+  z.array(z.string().min(1)).min(1),
+  z
+    .string()
+    .min(1)
+    .transform((s) => s.split(',').map((part) => part.trim()).filter(Boolean)),
+])
+
+const postFrontmatterObject = z.object({
   title: z.string().min(1),
   date: isoDate,
-  author: z.string().min(1),
+  author: stringList.optional(),
+  authors: stringList.optional(),
   team: z.string().min(1),
   topics: z.array(z.string().min(1)),
   category: z.object({
@@ -36,6 +45,14 @@ export const postFrontmatterSchema = z.object({
   related: z.array(z.string().min(1)).optional(),
   draft: z.boolean().optional(),
 })
+export const postFrontmatterSchema = postFrontmatterObject
+  .refine((data) => data.authors !== undefined || data.author !== undefined, {
+    message: 'either authors or author is required',
+    path: ['authors'],
+  })
+  .transform(({ author, authors, ...data }) => {
+    return { ...data, authors: authors ?? author ?? [] }
+  })
 export type PostFrontmatter = z.infer<typeof postFrontmatterSchema>
 
 export const projectFrontmatterSchema = z.object({
@@ -44,6 +61,8 @@ export const projectFrontmatterSchema = z.object({
   accent: colorSchema,
   order: z.number(),
   cover: z.string().min(1).optional(),
+  year: z.union([z.string().min(1), z.number()]).transform(String).optional(),
+  team: stringList.optional(),
 })
 export type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>
 

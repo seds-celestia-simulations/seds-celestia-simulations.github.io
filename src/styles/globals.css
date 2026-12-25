@@ -106,6 +106,10 @@ svg {
   display: block;
 }
 
+mjx-container svg {
+  display: inline;
+}
+
 :focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 2px;
@@ -697,6 +701,9 @@ svg {
   position: relative;
   width: 100%;
   box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 20.28% minmax(0, 1fr);
+  align-items: stretch;
 }
 .post-group::before,
 .post-group::after {
@@ -716,11 +723,9 @@ svg {
   bottom: 0;
 }
 .post-group-year {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 20.28%;
-  height: 100%;
+  position: relative;
+  width: auto;
+  min-width: 0;
   padding-top: 9px;
 }
 .year-label {
@@ -743,17 +748,20 @@ svg {
   transform: translate(var(--glyph-dx, 0px), var(--glyph-dy, 0px));
 }
 .post-group-rows {
-  position: absolute;
-  left: 20.28%;
-  right: 0;
-  top: 0;
-  bottom: 0;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 .post-row {
   position: relative;
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 23.68%;
+  column-gap: 16px;
+  align-items: center;
   width: 100%;
-  height: 100px;
+  min-height: 100px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--fg-soft);
   box-sizing: border-box;
   color: var(--fg);
@@ -766,39 +774,31 @@ svg {
   background: #ffffff14;
 }
 .post-row-title {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100px;
-  display: flex;
-  align-items: center;
+  min-width: 0;
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 24px;
   line-height: 1.25;
   color: var(--fg);
-  right: 23.68%;
-  padding-right: 16px;
   white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.post-row-authors {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .post-row-author {
-  position: absolute;
-  left: auto;
-  right: 0;
-  top: 0;
-  width: 23.68%;
-  height: 100px;
-  display: flex;
-  align-items: center;
+  display: block;
+  max-width: 100%;
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 24px;
+  line-height: 1.25;
   color: var(--fg);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .team-home-wrap {
   margin-top: 160px;
@@ -1243,7 +1243,8 @@ svg {
     padding: 0 10px;
   }
   .post-group {
-    height: auto !important;
+    display: block;
+    height: auto;
     padding-bottom: 12px;
   }
   .post-group-year {
@@ -1258,11 +1259,13 @@ svg {
     bottom: 0;
   }
   .post-row {
+    min-height: 100px;
     height: auto;
-    min-height: 0;
     padding: 12px 0;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
     gap: 6px;
     border-bottom: 1px solid var(--fg-soft);
   }
@@ -1271,11 +1274,7 @@ svg {
   }
   .post-row-title,
   .post-row-author {
-    position: static;
-    height: auto;
-    width: auto;
-    right: auto;
-    white-space: normal;
+    width: 100%;
     font-size: 20px;
   }
   .post-row-author {
@@ -1675,12 +1674,16 @@ svg {
 }
 .mdx-equation mjx-container {
   margin: 0 !important;
+  max-width: 100%;
+  min-width: 0;
   font-size: 32px !important;
   color: var(--fg);
   overflow: visible !important;
 }
 .mdx-equation mjx-container svg {
-  display: inline-block;
+  display: inline;
+  max-width: 100%;
+  height: auto;
   vertical-align: middle;
 }
 .mdx-math-inline {
@@ -2114,4 +2117,261 @@ svg {
   background: none;
   padding: 0;
   border: 0;
+}
+
+/* ---------- MDX components (design/components.html) ---------- */
+.mdx-component {
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--fg-soft);
+}
+.mdx-component p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.mdx-component h3 {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: inherit;
+  color: #fff;
+}
+.mdx-component ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.mdx-component li {
+  margin: 0;
+  padding: 0;
+  line-height: inherit;
+}
+.mdx-component .mdx-cap {
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.6;
+}
+.mdx-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--fg-soft);
+  border: 1px solid var(--fg-soft);
+}
+.mdx-grid > * {
+  background: var(--bg);
+  padding: 16px;
+  min-width: 0;
+}
+.mdx-tag {
+  display: inline-block;
+  padding: 4px 8px;
+  font-family: var(--font-plex-mono), monospace;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: normal;
+  color: #fff;
+  background: var(--blue);
+}
+.mdx-tag-o {
+  background: var(--orange);
+}
+.mdx-tag-g {
+  background: var(--green);
+}
+.mdx-tag-d {
+  background: none;
+  border: 1px solid var(--fg-soft);
+}
+.mdx-flow {
+  display: flex;
+  gap: 24px;
+}
+.mdx-flow > div {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  border: 1px solid var(--fg-soft);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 8px;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  line-height: 1.35;
+  position: relative;
+}
+.mdx-flow > div + div::before {
+  content: '→';
+  position: absolute;
+  left: -19px;
+}
+.mdx-flow-v {
+  flex-direction: column;
+}
+.mdx-flow-v > div + div::before {
+  content: '↓';
+  left: 50%;
+  top: -22px;
+}
+.mdx-two {
+  grid-template-columns: 1fr 1fr;
+}
+.mdx-kpi {
+  grid-template-columns: repeat(4, 1fr);
+}
+.mdx-kpi b {
+  display: block;
+  font-size: 30px;
+  color: #fff;
+  line-height: 1.2;
+}
+.mdx-kpi small {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  line-height: normal;
+  opacity: 0.7;
+  display: block;
+}
+.mdx-note {
+  border-left: 4px solid var(--orange);
+  padding: 4px 0 4px 24px;
+}
+.mdx-scroll {
+  overflow-x: auto;
+}
+.mdx-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  line-height: normal;
+  border: 1px solid var(--fg-soft);
+}
+.mdx-scroll th,
+.mdx-scroll td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--fg-soft);
+  white-space: nowrap;
+}
+.mdx-scroll th {
+  color: #fff;
+}
+.mdx-component pre {
+  margin: 0;
+  border: 1px solid var(--fg-soft);
+  border-top: 0;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: inherit;
+  background: transparent;
+  white-space: pre;
+}
+.mdx-code-bar {
+  border: 1px solid var(--fg-soft);
+  padding: 8px 16px;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  line-height: normal;
+  display: flex;
+  justify-content: space-between;
+}
+.mdx-kernel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--fg-soft);
+  border: 1px solid var(--fg-soft);
+  aspect-ratio: 1;
+}
+.mdx-kernel i {
+  font: normal 16px var(--font-plex-mono), monospace;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+}
+.mdx-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: center;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  line-height: normal;
+}
+.mdx-component svg,
+.mdx-component canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mdx-component mjx-container svg {
+  display: inline;
+  width: auto;
+  height: auto;
+}
+.mdx-component canvas {
+  border: 1px solid var(--fg-soft);
+  image-rendering: pixelated;
+  margin-top: 8px;
+}
+.mdx-component svg text {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  fill: #fff;
+}
+.mdx-gal {
+  grid-template-columns: 1fr 1fr;
+}
+.mdx-ph {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  line-height: normal;
+}
+.mdx-ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 600px) {
+  .mdx-flow {
+    flex-direction: column;
+  }
+  .mdx-flow > div + div::before {
+    content: '↓';
+    left: 50%;
+    top: -22px;
+  }
+  .mdx-two,
+  .mdx-kpi,
+  .mdx-three,
+  .mdx-gal {
+    grid-template-columns: 1fr;
+  }
+  .mdx-kpi {
+    grid-template-columns: 1fr 1fr;
+  }
 }

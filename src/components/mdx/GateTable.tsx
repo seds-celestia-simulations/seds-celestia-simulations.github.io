@@ -23,33 +23,38 @@ const OUTPUTS: number[][] = [
 ]
 
 const CONTINUOUS = [
-  '0', 'ab', 'a-ab', 'a', 'b-ab', 'b', 'a+b-2ab', 'a+b-ab',
-  '1-(a+b-ab)', '1-(a+b-2ab)', '1-b', '1-b+ab', '1-a', '1-a+ab', '1-ab', '1',
+  '0', 'ab', 'a−ab', 'a', 'b−ab', 'b', 'a+b−2ab', 'a+b−ab',
+  '1−(a+b−ab)', '1−(a+b−2ab)', '1−b', '1−b+ab', '1−a', '1−a+ab', '1−ab', '1',
 ]
 
 export function GateTable() {
   return (
-    <div style={{ overflowX: 'auto', border: '1px solid #e6e8e6' }}>
-      <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 480 }}>
-        <thead>
-          <tr>
-            <th style={{ border: '1px solid #e6e8e6', padding: '4px 8px', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>k</th>
-            <th style={{ border: '1px solid #e6e8e6', padding: '4px 8px', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>name</th>
-            <th style={{ border: '1px solid #e6e8e6', padding: '4px 8px', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>outputs (00,01,10,11)</th>
-            <th style={{ border: '1px solid #e6e8e6', padding: '4px 8px', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>g(a,b)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {NAMES.map((name, i) => (
-            <tr key={i}>
-              <td style={{ border: '1px solid #e6e8e6', padding: '4px 8px', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>{i}</td>
-              <td style={{ border: '1px solid #e6e8e6', padding: '4px 8px', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>{name}</td>
-              <td style={{ border: '1px solid #e6e8e6', padding: '4px 8px', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>{OUTPUTS[i].join(', ')}</td>
-              <td style={{ border: '1px solid #e6e8e6', padding: '4px 8px', color: '#ffffff', fontFamily: 'var(--font-plex-mono), monospace', fontSize: 11 }}>{CONTINUOUS[i]}</td>
+    <div className="mdx-component">
+      <div className="mdx-scroll">
+        <table>
+          <tbody>
+            <tr>
+              <th>k</th>
+              <th>Name</th>
+              <th>00</th>
+              <th>01</th>
+              <th>10</th>
+              <th>11</th>
+              <th>g(a,b)</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+            {NAMES.map((name, i) => (
+              <tr key={i}>
+                <td>{i}</td>
+                <td>{name}</td>
+                {OUTPUTS[i].map((out, j) => (
+                  <td key={j}>{out}</td>
+                ))}
+                <td>{CONTINUOUS[i]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

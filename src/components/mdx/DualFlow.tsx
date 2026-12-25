@@ -1,6 +1,17 @@
+import { parseProp, renderSup } from './helpers'
+
 type Panel = { title: string; steps: string[] }
-function parse<T>(value: T | string): T {
-  return typeof value === 'string' ? (JSON.parse(value) as T) : value
+
+function PanelSteps({ steps }: { steps: string[] }) {
+  return (
+    <div className="mdx-flow mdx-flow-v">
+      {steps.map((step, i) => (
+        <div key={`${step}-${i}`}>
+          <span>{renderSup(step)}</span>
+        </div>
+      ))}
+    </div>
+  )
 }
 
 export function DualFlow({
@@ -12,20 +23,25 @@ export function DualFlow({
   right: Panel | string
   bridge?: string
 }) {
-  const panels = [parse<Panel>(left), parse<Panel>(right)]
+  const leftPanel = parseProp<Panel>(left)
+  const rightPanel = parseProp<Panel>(right)
   return (
-    <div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        {panels.map((panel) => (
-          <div key={panel.title} style={{ flex: 1, minWidth: 200, border: '1px solid var(--fig-border)', padding: '8px 12px' }}>
-            <h3 style={{ margin: 0, color: 'var(--fg)' }}>{panel.title}</h3>
-            <ol style={{ margin: 0, paddingLeft: 20, color: 'var(--fg)' }}>
-              {panel.steps.map((s, i) => <li key={i}>{s}</li>)}
-            </ol>
-          </div>
-        ))}
+    <div className="mdx-component">
+      <div className="mdx-grid mdx-two">
+        <div>
+          <span className="mdx-tag">{leftPanel.title}</span>
+          <br />
+          <br />
+          <PanelSteps steps={leftPanel.steps} />
+        </div>
+        <div>
+          <span className="mdx-tag mdx-tag-o">{rightPanel.title}</span>
+          <br />
+          <br />
+          <PanelSteps steps={rightPanel.steps} />
+        </div>
       </div>
-      {bridge ? <p style={{ color: 'var(--fg)' }}>{bridge}</p> : null}
+      {bridge ? <p className="mdx-cap">{bridge}</p> : null}
     </div>
   )
 }

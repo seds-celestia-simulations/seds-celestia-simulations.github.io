@@ -1,7 +1,6 @@
+import { parseProp } from './helpers'
+
 type SeqStep = { from: string; to: string; msg: string; note?: string }
-function parse<T>(value: T | string): T {
-  return typeof value === 'string' ? (JSON.parse(value) as T) : value
-}
 
 export function SeqFlow({
   actors,
@@ -10,20 +9,38 @@ export function SeqFlow({
   actors: string[] | string
   steps: SeqStep[] | string
 }) {
-  const actorList = parse<string[]>(actors)
-  const stepList = parse<SeqStep[]>(steps)
+  parseProp<string[]>(actors)
+  const stepList = parseProp<SeqStep[]>(steps)
   return (
-    <div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 4 }}>
-        {actorList.map((a, i) => (
-          <span key={`${a}-${i}`} style={{ border: '1px solid var(--fig-border)', padding: '2px 8px', color: 'var(--fg)' }}>{a}</span>
-        ))}
+    <div className="mdx-component">
+      <div className="mdx-scroll">
+        <table>
+          <tbody>
+            <tr>
+              <th>#</th>
+              <th>From → to</th>
+              <th>Message</th>
+            </tr>
+            {stepList.map((step, i) => (
+              <tr key={i}>
+                <td>{String(i + 1).padStart(2, '0')}</td>
+                <td>
+                  {step.from} → {step.to}
+                </td>
+                <td>
+                  {step.msg}
+                  {step.note ? (
+                    <>
+                      <br />
+                      {step.note}
+                    </>
+                  ) : null}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <ol style={{ margin: 0, paddingLeft: 20, color: 'var(--fg)' }}>
-        {stepList.map((s, i) => (
-          <li key={i}>{s.msg}{s.note ? ` — ${s.note}` : ''}</li>
-        ))}
-      </ol>
     </div>
   )
 }

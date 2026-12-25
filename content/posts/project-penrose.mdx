@@ -1,18 +1,21 @@
 ---
 title: 'Penrose: Real-Time Geodesics in Schwarzschild Spacetime'
-date: '2026-07-19'
-author: 'Harliv Singh, Anvay Shinde, Akshay Karuvathil, Aditya Melinkeri, Hardik Bisht'
-team: 'Penrose'
+date: 2026-07-19
+authors: [Harliv Singh, Anvay Shinde, Akshay Karuvathil, Aditya Melinkeri, Hardik Bisht]
+team: Simulations
 topics: [General relativity, Ray tracing, GPU]
-category: { label: 'Research', color: blue }
-summary: 'How SEDS Celestia Simulations builds a dual CPU/GPU general-relativity framework that integrates null geodesics for interactive black-hole ray tracing — with validation KPIs, architecture diagrams, and engineering notes from the Penrose team.'
+category: { label: Project, color: orange }
+summary: A CPU and GPU framework that integrates null geodesics for black-hole ray tracing.
+hero: { type: image, src: /images/penrose/penrose-disk-fixed.png, alt: Black hole with accretion disk }
 ---
 
 Weak-field lensing tricks break down near a black hole. Photon spheres, infinite-order Einstein rings, and horizon capture need the full geodesic equation — not a deflection-angle shortcut. **Penrose** is our answer: a modular GR framework that integrates those geodesics on CPU for science, and on GPU for interactive visualization.
 
 Built by **Harliv Singh**, **Anvay Shinde**, **Akshay Karuvathil**, **Aditya Melinkeri**, and **Hardik Bisht**.
 
-![Schwarzschild render with accretion disk](/images/articles/penrose-disk-fixed.png)
+<Figure caption="Schwarzschild render with accretion disk">
+  <Shot src="/images/penrose/penrose-disk-fixed.png" alt="Schwarzschild render with accretion disk" />
+</Figure>
 
 <KpiGrid items='[{"label":"Free-fall error","value":"<0.05%","hint":"τ_num vs τ_analytic"},{"label":"Invariant drift","value":"~10⁻⁶","hint":"E, L, norm @ 5e6 steps"},{"label":"Memory","value":"<50 MB","hint":"procedural + SSBO"},{"label":"Horizon cutoff","value":"1.1 rs","hint":"avoid (r−rs) blow-up"}]' />
 
@@ -32,7 +35,10 @@ Same physics story. Two backends. The CPU path is ground truth; the GPU path is 
 We work in the Schwarzschild geometry — static, spherically symmetric, non-rotating mass $M$ — with geometric units $G = c = 1$. The line element is
 
 $$
-ds^2 = -\left(1 - \frac{r_s}{r}\right) dt^2 + \left(1 - \frac{r_s}{r}\right)^{-1} dr^2 + r^2 d\theta^2 + r^2 \sin^2\theta\, d\phi^2
+\begin{aligned}
+ds^2 &= -\left(1 - \frac{r_s}{r}\right) dt^2 + \left(1 - \frac{r_s}{r}\right)^{-1} dr^2 \\
+&\quad + r^2 d\theta^2 + r^2 \sin^2\theta\, d\phi^2
+\end{aligned}
 $$
 
 with horizon radius $r_s = 2M$. Photons ride null geodesics ($ds^2 = 0$). Four-acceleration comes from the Christoffel symbols via
@@ -59,7 +65,9 @@ On the GPU we keep a **fixed** step. Adaptive schemes (RKF45 and friends) are ni
 
 Singularities get practical treatment: polar reflection when $\theta$ crosses the axis, and hard termination once $r < 1.1\,r_s$ so divisions by $(r - r_s)$ never blow the shader. Escape at large $r$ samples the skybox; disk hits read an SSBO of kinematic particles.
 
-![Radial free-fall validation against analytic proper time](/images/articles/penrose-freefall.png)
+<Figure caption="Radial free-fall validation against analytic proper time">
+  <Shot src="/images/penrose/penrose-freefall.png" alt="Radial free-fall validation against analytic proper time" />
+</Figure>
 
 ## Does the numerics hold up?
 
@@ -81,9 +89,9 @@ $$
 
 Over $5\times 10^6$ steps at $dt = 0.01$, drift in $E$, $L$, and the norm stays within about $10^{-6}$.
 
-![Circular-orbit invariant conservation](/images/articles/penrose-orbital.png)
-
-![KPI board summarizing validation targets](/images/projects/penrose-kpis.svg)
+<Figure caption="Circular-orbit invariant conservation">
+  <Shot src="/images/penrose/penrose-orbital.png" alt="Circular-orbit invariant conservation" />
+</Figure>
 
 That is the bar the GPU visualizer is aiming to match, not invent.
 
@@ -104,11 +112,17 @@ Workload is embarrassingly parallel. Adjacent rays usually share the same contro
 
 Accretion-disk visuals did not arrive free. Early SSBO / depth interactions produced artifact rings and broken disks. The team chased the bug in notes, compared broken vs underlying frames, then shipped the fixed path.
 
-![Bugged disk render during debugging](/images/articles/penrose-disk-bug.png)
+<Figure caption="Bugged disk render during debugging">
+  <Shot src="/images/penrose/penrose-disk-bug.png" alt="Bugged disk render during debugging" />
+</Figure>
 
-![Underlying artifact frame from the disk bug investigation](/images/articles/penrose-disk-artifact.png)
+<Figure caption="Underlying artifact frame from the disk bug investigation">
+  <Shot src="/images/penrose/penrose-disk-artifact.png" alt="Underlying artifact frame from the disk bug investigation" />
+</Figure>
 
-![Fixed disk after the SSBO / intersection path was corrected](/images/articles/penrose-disk-fixed.png)
+<Figure caption="Fixed disk after the SSBO / intersection path was corrected">
+  <Shot src="/images/penrose/penrose-disk-fixed.png" alt="Fixed disk after the SSBO / intersection path was corrected" />
+</Figure>
 
 <Callout title="Takeaway">
 Pretty frames are a byproduct. Penrose prioritizes integrable equations, measurable error, and debuggable pipelines — then the image gets honest.

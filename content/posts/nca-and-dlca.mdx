@@ -1,7 +1,7 @@
 ---
 title: Understanding NCA and DLCA
 date: 2026-10-28
-author: SEDS Simulations
+authors: [SEDS Simulations]
 team: Simulations
 topics: [Cellular automata, Differentiable logic]
 category: { label: Project, color: blue }
@@ -40,7 +40,10 @@ $$
 Joining the results with the cell’s own state gives the perception vector, which goes to an MLP:
 
 $$
-p_i^t = \mathrm{concat}\{s_i^t,\,(K_x * S^t)_i,\,(K_y * S^t)_i\}, \qquad s_i^{t+1} = s_i^t + \mathrm{MLP}(p_i^t)
+\begin{aligned}
+p_i^t &= \mathrm{concat}\{s_i^t,\,(K_x * S^t)_i,\,(K_y * S^t)_i\} \\
+s_i^{t+1} &= s_i^t + \mathrm{MLP}(p_i^t)
+\end{aligned}
 $$
 
 With $C$ channels the grid’s perception has shape $H \times W \times 3C$. Sobel is not more powerful than concatenating neighbours, which an MLP could learn from. It is used because it has fewer inputs ($3C$ rather than $9C$), no learned parameters, and gradients help a cell locate itself.

@@ -1,31 +1,39 @@
+import { parseProp } from './helpers'
+
 type Stage = { label: string; description?: string }
+type Intro = { label: string; title?: string; description?: string }
 type Track = { name: string; stages: Stage[] }
-function parse<T>(value: T | string): T {
-  return typeof value === 'string' ? (JSON.parse(value) as T) : value
-}
 
 export function InductionRoadmap({
   intro,
   tracks,
 }: {
-  intro: Stage | string
+  intro: Intro | string
   tracks: Track[] | string
 }) {
-  const start = parse<Stage>(intro)
-  const laneList = parse<Track[]>(tracks)
+  const start = parseProp<Intro>(intro)
+  const trackList = parseProp<Track[]>(tracks)
   return (
-    <div>
-      <div style={{ border: '1px solid var(--fig-border)', padding: '8px 12px', display: 'inline-block' }}>
-        <strong>{start.label}</strong>
-        {start.description ? <div>{start.description}</div> : null}
+    <div className="mdx-component">
+      <div className="mdx-grid">
+        <div>
+          <span className="mdx-tag mdx-tag-g">{start.label}</span>
+          <h3>{start.title ?? start.description}</h3>
+          {start.title && start.description ? <p>{start.description}</p> : null}
+        </div>
       </div>
-      <div style={{ color: 'var(--fg)', padding: '0 8px' }}>↓</div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        {laneList.map((track) => (
-          <div key={track.name} style={{ border: '1px solid var(--fig-border)', padding: '8px 12px' }}>
-            <strong>{track.name}</strong>
-            <ul style={{ margin: 0, paddingLeft: 20, color: 'var(--fg)' }}>
-              {track.stages.map((s) => <li key={s.label}>{s.label} — {s.description}</li>)}
+      <p style={{ textAlign: 'center' }}>↓</p>
+      <div className="mdx-grid mdx-two">
+        {trackList.map((track, i) => (
+          <div key={`${track.name}-${i}`}>
+            <span className={`mdx-tag${i === 0 ? '' : ' mdx-tag-o'}`}>{track.name}</span>
+            <ul>
+              {track.stages.map((stage, stageIndex) => (
+                <li key={`${stage.label}-${stageIndex}`}>
+                  {stage.label}
+                  {stage.description ? `: ${stage.description}` : ''}
+                </li>
+              ))}
             </ul>
           </div>
         ))}

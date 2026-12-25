@@ -1,26 +1,36 @@
-type RoadmapItem = { phase: string; status: 'done' | 'active' | 'next' | 'later'; title: string; items: string[] }
-const statusLabel: Record<RoadmapItem['status'], string> = { done: 'Done', active: 'Active', next: 'Next', later: 'Later' }
+import { parseProp } from './helpers'
 
-function parseItems(items: RoadmapItem[] | string) {
-  return typeof items === 'string' ? (JSON.parse(items) as RoadmapItem[]) : items
+type RoadmapItem = { phase: string; status: 'done' | 'active' | 'next' | 'later'; title: string; items: string[] }
+
+const statusClass: Record<RoadmapItem['status'], string> = {
+  done: 'mdx-tag-g',
+  active: 'mdx-tag-g',
+  next: 'mdx-tag-o',
+  later: 'mdx-tag-d',
 }
 
 export function Roadmap({ items }: { items: RoadmapItem[] | string }) {
-  const list = parseItems(items)
+  const list = parseProp<RoadmapItem[]>(items)
   return (
-    <div>
-      {list.map((phase) => (
-        <section key={phase.phase} style={{ border: '1px solid var(--fig-border)', marginBottom: 8, padding: '8px 12px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--fg)' }}>
-            <span>{phase.phase.replace(/^\d+\s*\/\/\s*/, '')}</span>
-            <span>{statusLabel[phase.status]}</span>
+    <div className="mdx-component">
+      <div
+        className="mdx-grid"
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}
+      >
+        {list.map((phase, i) => (
+          <div key={`${phase.phase}-${i}`}>
+            <span className={`mdx-tag ${statusClass[phase.status] ?? 'mdx-tag-d'}`}>
+              {phase.phase.replace(/^\d+\s*\/\/\s*/, '')}
+            </span>
+            <h3>{phase.title}</h3>
+            <ul>
+              {phase.items.map((item, itemIndex) => (
+                <li key={`${item}-${itemIndex}`}>{item}</li>
+              ))}
+            </ul>
           </div>
-          <h3 style={{ margin: '4px 0', color: 'var(--fg)' }}>{phase.title}</h3>
-          <ul style={{ margin: 0, paddingLeft: 20, color: 'var(--fg)' }}>
-            {phase.items.map((item, i) => <li key={i}>{item}</li>)}
-          </ul>
-        </section>
-      ))}
+        ))}
+      </div>
     </div>
   )
 }

@@ -33,7 +33,7 @@ function toRelated(post: Post): RelatedItem {
   return {
     slug: post.slug,
     title: post.frontmatter.title,
-    author: post.frontmatter.author,
+    author: post.frontmatter.authors.join(', '),
     tag: post.frontmatter.category.label,
     color: post.frontmatter.category.color,
   }
