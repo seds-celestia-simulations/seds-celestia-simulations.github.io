@@ -28,6 +28,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'SEDS Celestia Simulations',
   description: 'SEDS Celestia Simulations — a student computational research team.',
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
