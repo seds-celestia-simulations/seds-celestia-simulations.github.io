@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { evaluate } from '@mdx-js/mdx'
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime'
 import remarkMath from 'remark-math'
+import { remarkCodeBlocks } from './code-plugin'
 import { fromHtml } from 'hast-util-from-html'
 import { mathjax } from '@mathjax/src/js/mathjax.js'
 import { TeX } from '@mathjax/src/js/input/tex.js'
@@ -165,10 +166,14 @@ export function extractHeadings(source: string): Heading[] {
   return headings
 }
 
-export async function renderMdx(source: string, components: ComponentMap): Promise<ReactNode> {
+export async function renderMdx(
+  source: string,
+  components: ComponentMap,
+  context?: string,
+): Promise<ReactNode> {
   const { default: Content } = await evaluate(source, {
     ...({ jsx, jsxs, Fragment } as any),
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, remarkCodeBlocks({ context })],
     rehypePlugins: [makeMathPlugin()],
     development: false,
   })

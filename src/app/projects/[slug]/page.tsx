@@ -40,7 +40,11 @@ export default async function ProjectPage({
 
   const fm = project.frontmatter
   const headings = extractHeadings(project.content)
-  const body = await renderMdx(project.content, mdxComponents)
+  const body = await renderMdx(
+    project.content,
+    mdxComponents,
+    `content/projects/${project.slug}.mdx`,
+  )
 
   const related: RelatedItem[] = getAllProjects()
     .filter((p) => p.slug !== slug)

@@ -50,7 +50,7 @@ export default async function PostPage({
 
   const fm = post.frontmatter
   const headings = extractHeadings(post.content)
-  const body = await renderMdx(post.content, mdxComponents)
+  const body = await renderMdx(post.content, mdxComponents, `content/posts/${post.slug}.mdx`)
 
   const all = getAllPosts()
   let related: RelatedItem[]

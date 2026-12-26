@@ -39,9 +39,77 @@ draft: false              # optional; true hides it from build output
 Write the body in MDX. `##` headings are collected into the table of contents
 with slugified ids. Supported components (`src/components/mdx/index.tsx`):
 `<Intro>`, `<PullQuote>`, `<Reference>`, `<Figure caption="...">`,
-`<AttributionGraph>`, `<CumulativeChart>`, `<DataTable>`, and `<HeroArt>`.
+`<AttributionGraph>`, `<CumulativeChart>`, `<DataTable>`, `<HeroArt>`,
+`<CodeTabs>`, `<CodeFile>`, and `<GitHubCode>`.
 Display math uses `$$ ... $$`; inline math uses `$...$`. Both render as
 MathJax SVG.
+
+## Code blocks and snippets
+
+Code is highlighted at build time with Shiki and the site theme; no
+highlighter runs in the browser. Plain fenced blocks work:
+
+````mdx
+```python title="erosion.py" {3,7-9} showLineNumbers
+cap = np.maximum(-dh, P.min_slope) * speed * water * P.capacity
+```
+````
+
+Fence metadata is optional:
+
+- `title="erosion.py"` sets the filename shown in the header.
+- `{3,7-9}` highlights those line numbers (1-based; ranges and commas work).
+- `showLineNumbers` adds non-selectable line numbers.
+
+Supported languages: `python`, `rust`, `ts`, `tsx`, `js`, `c`, `cpp`, `glsl`,
+`wgsl`, `cuda`, `bash`, `json`, `yaml`, `toml`, `diff` (plus common aliases
+such as `py`, `typescript`, `sh`, and `yml`). An unknown language renders as
+plain text and prints a build warning naming the language and file.
+
+### Tabs
+
+Wrap several fenced blocks in `<CodeTabs>` to show one at a time. Tab labels
+come from each block's `title` (falling back to its language). The tab list
+supports Left/Right (and Up/Down, Home/End) keyboard navigation.
+
+````mdx
+<CodeTabs label="Erosion step">
+
+```python title="CPU"
+for drop in drops:
+    cap = speed * water
+```
+
+```cuda title="GPU"
+__global__ void erode(float *sed) {
+    int i = threadIdx.x;
+}
+```
+
+</CodeTabs>
+````
+
+### Local files
+
+`<CodeFile>` reads a file relative to `content/` at build time. `lines` is
+optional; when present it keeps that 1-based range and shows line numbers
+starting at the range's first line.
+
+```mdx
+<CodeFile path="snippets/erosion_core.py" lines="4-14" />
+```
+
+### GitHub files
+
+`<GitHubCode>` fetches a file at build time from a GitHub blob URL. The URL
+must include a full 40-character commit hash (branches and short hashes are
+rejected) and may include a `#L10-L40` line range. The header links back to
+the source. If the URL is invalid or the fetch fails, the build fails with a
+`GitHubCode:` error naming the URL.
+
+```mdx
+<GitHubCode url="https://github.com/owner/repo/blob/<40-char-commit>/src/file.ts#L10-L40" />
+```
 
 Drafts are excluded from `getAllPosts()`, from `/posts`, the home list, and
 static generation, so a draft slug has no route.

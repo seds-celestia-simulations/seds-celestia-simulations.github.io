@@ -33,7 +33,7 @@ Thousands of virtual raindrops land at random and move downhill along the local 
 
 Drops pick up and drop sediment depending on speed, slope, water volume and carrying capacity. Fast drops on steep slopes with little load pick up more. As water evaporates, the remaining sediment settles. Sand also slumps when the ground beneath it changes.
 
-```python
+```python title="erosion.py" {3,7-9} showLineNumbers
 cap = np.maximum(-dh, P.min_slope) * speed * water * P.capacity
 
 # erosion or deposition

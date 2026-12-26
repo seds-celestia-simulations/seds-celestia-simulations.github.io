@@ -17,6 +17,7 @@ import { InductionRoadmap } from './InductionRoadmap'
 import { KpiGrid } from './KpiGrid'
 import { Callout } from './Callout'
 import { CodeBlock } from './CodeBlock'
+import { CodeTabs } from './CodeTabs'
 import { Gallery } from './Gallery'
 import { PerceptionTree } from './PerceptionTree'
 import { ScrollablePre } from './Scrollable'
@@ -73,6 +74,7 @@ export const mdxComponents: Record<string, React.ComponentType<any>> = {
   KpiGrid,
   Callout,
   CodeBlock,
+  CodeTabs,
   Gallery,
   LineChart,
   pre: ScrollablePre,

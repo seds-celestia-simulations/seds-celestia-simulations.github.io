@@ -1,0 +1,130 @@
+---
+title: Code highlighting showcase
+date: 2026-12-26
+authors: [Simulations]
+team: Simulations
+topics: [Code, Design]
+category: { label: Draft, color: blue }
+summary: Draft showcase of the code component and every authoring option.
+hero: { type: network, layers: [[150,310,470],[110,240,380,510],[310]] }
+draft: true
+---
+
+<Intro>This draft exercises every option of the build-time code component: metadata, highlighting, line numbers, diffs, collapsing, scrolling, tabs, local snippets, GitHub sources and inline code.</Intro>
+
+Inline code such as `np.maximum(-dh, P.min_slope)` uses IBM Plex Mono, keeps its border and stays in the text flow.
+
+## Title, highlighted lines and line numbers
+
+```python title="erosion.py" {3,7-9} showLineNumbers
+cap = np.maximum(-dh, P.min_slope) * speed * water * P.capacity
+
+# erosion or deposition
+up = dh > 0
+depositing = (sed > cap) | up
+dep = np.where(up, np.minimum(dh, sed), (sed - cap) * P.deposit_rate)
+ero = np.minimum((cap - sed) * P.erode_rate, np.maximum(-dh, 0))
+dep = np.where(depositing, dep, 0.0)
+ero = np.where(depositing, 0.0, ero)
+sed = sed + ero - dep
+```
+
+## Diff lines
+
+```diff title="erosion.py" showLineNumbers
+--- a/erosion.py
++++ b/erosion.py
+@@ -1,4 +1,4 @@
+ def erode(sed, water, speed, dh, P):
+-    cap = np.maximum(-dh, P.min_slope) * speed * water
++    cap = np.maximum(-dh, P.min_slope) * speed * water * P.capacity
+     up = dh > 0
+     depositing = (sed > cap) | up
+```
+
+## Long lines scroll inside the block
+
+```python title="scroll_hint.py" showLineNumbers
+def very_long_line(alpha, beta, gamma, delta, epsilon, zeta, eta, theta, iota, kappa, lambda_, mu, nu, xi, omicron, pi, rho, sigma, tau, upsilon, phi, chi, psi, omega):
+    return alpha + beta + gamma + delta + epsilon + zeta + eta + theta
+```
+
+## Collapsible block over 30 lines
+
+```python title="long_block.py" {1,32} showLineNumbers
+# line 01
+# line 02
+# line 03
+# line 04
+# line 05
+# line 06
+# line 07
+# line 08
+# line 09
+# line 10
+# line 11
+# line 12
+# line 13
+# line 14
+# line 15
+# line 16
+# line 17
+# line 18
+# line 19
+# line 20
+# line 21
+# line 22
+# line 23
+# line 24
+# line 25
+# line 26
+# line 27
+# line 28
+# line 29
+# line 30
+# line 31
+# line 32
+# line 33
+# line 34
+```
+
+## Tabs
+
+Use the arrow keys to switch between the CPU and GPU versions.
+
+<CodeTabs label="Erosion step">
+
+```python title="CPU" {2} showLineNumbers
+for drop in drops:
+    cap = np.maximum(-dh, P.min_slope) * speed * water * P.capacity
+    dep = np.where(dh > 0, np.minimum(dh, sed), (sed - cap) * P.deposit_rate)
+    sed = sed + ero - dep
+```
+
+```cuda title="GPU" {2,5} showLineNumbers
+__global__ void erode(float *sed, float *water, float *height, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= n) return;
+    float cap = fmaxf(-height[i], 0.001f) * water[i];
+    __syncthreads();
+    sed[i] = fmaxf(sed[i] - cap, 0.0f);
+}
+```
+
+</CodeTabs>
+
+## Local file snippets
+
+<CodeFile path="snippets/erosion_core.py" lines="4-14" />
+
+## GitHub source
+
+<GitHubCode url="https://github.com/seds-celestia-simulations/seds-celestia-simulations.github.io/blob/8abcdfb908c9e52b5bd8a402d04f576864fdc131/src/lib/content.ts#L72-L83" />
+
+## Unknown language fallback
+
+An unsupported language renders as plain text and prints a build warning.
+
+```brainfuck title="unknown.bf" showLineNumbers
+++[>+++<-]>.
+```
