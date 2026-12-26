@@ -27,6 +27,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectCardData[] }) {
   const [start, setStart] = useState(0)
   const [anim, setAnim] = useState<Anim>(null)
   const [paused, setPaused] = useState(false)
+  const [locked, setLocked] = useState(false)
   const viewportRef = useRef<HTMLDivElement>(null)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const pointer = useRef({ x: 0, y: 0, down: false, dragged: false })
@@ -35,7 +36,8 @@ export function ProjectCarousel({ projects }: { projects: ProjectCardData[] }) {
   animRef.current = anim
 
   const visibleCount = mobile ? 1 : 2
-  const canAnimate = count >= 2 && !reduced
+  const canAnimate = count > visibleCount && !reduced
+  const isPaused = paused || locked
 
   const advance = useCallback(
     (dir: 1 | -1) => {
@@ -67,13 +69,13 @@ export function ProjectCarousel({ projects }: { projects: ProjectCardData[] }) {
 
   // Autoplay: hold 4000ms, then slide over 700ms.
   useEffect(() => {
-    if (!canAnimate || paused || anim) return
+    if (!canAnimate || isPaused || anim) return
     if (typeof document !== 'undefined' && document.hidden) return
     timerRef.current = setTimeout(() => advance(1), HOLD_MS)
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current)
     }
-  }, [canAnimate, paused, anim, advance, start])
+  }, [canAnimate, isPaused, anim, advance, start])
 
   useEffect(() => {
     const onVisibility = () => {
@@ -96,6 +98,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectCardData[] }) {
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (reduced) return
+    if (e.pointerType === 'touch') setPaused(true)
     pointer.current = { x: e.clientX, y: e.clientY, down: true, dragged: false }
     suppressClick.current = false
   }
@@ -219,6 +222,19 @@ export function ProjectCarousel({ projects }: { projects: ProjectCardData[] }) {
           )
         })}
       </div>
+      {canAnimate && !reduced ? (
+        <button
+          type="button"
+          className="carousel-play-toggle"
+          aria-label={locked ? 'Autoplay paused' : 'Pause autoplay'}
+          aria-pressed={locked}
+          disabled={locked}
+          title={locked ? 'Autoplay paused' : 'Pause autoplay'}
+          onClick={() => setLocked(true)}
+        >
+          <span aria-hidden="true">{locked ? '▶' : '⏸'}</span>
+        </button>
+      ) : null}
     </div>
   )
 }

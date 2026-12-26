@@ -119,6 +119,7 @@ export function TeamAccordion({
                 aria-label={`${year.year} team`}
               >
                 <div className="team-column team-column-core">
+                  <span className="team-column-label">Core</span>
                   {year.core.map((member, i) => (
                     <MemberRow
                       key={`${member.name}-${i}`}
@@ -130,6 +131,7 @@ export function TeamAccordion({
                   ))}
                 </div>
                 <div className="team-column team-column-crew">
+                  <span className="team-column-label">Crew</span>
                   {year.crew.map((member, i) => (
                     <MemberRow
                       key={`${member.name}-${i}`}

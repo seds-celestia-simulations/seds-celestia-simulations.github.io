@@ -17,7 +17,10 @@ export function SobelKernels() {
                   key={i}
                   style={
                     value
-                      ? { background: value < 0 ? 'var(--blue)' : 'var(--orange)' }
+                      ? {
+                          background: value < 0 ? 'var(--blue)' : 'var(--orange)',
+                          color: value < 0 ? '#fff' : 'var(--bg)',
+                        }
                       : undefined
                   }
                 >

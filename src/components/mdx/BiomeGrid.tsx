@@ -1,8 +1,8 @@
 const BIOMES = [
-  { name: 'Grassland', detail: 'low temp, high humidity', color: 'var(--green)', text: '#fff' },
+  { name: 'Grassland', detail: 'low temp, high humidity', color: 'var(--green)', text: '#000' },
   { name: 'Rainforest', detail: 'high temp, high humidity', color: 'var(--blue)', text: '#fff' },
   { name: 'Snowy', detail: 'low temp, low humidity', color: 'var(--fg-soft)', text: '#000' },
-  { name: 'Desert', detail: 'high temp, low humidity', color: 'var(--orange)', text: '#fff' },
+  { name: 'Desert', detail: 'high temp, low humidity', color: 'var(--orange)', text: '#000' },
 ]
 
 export function BiomeGrid() {

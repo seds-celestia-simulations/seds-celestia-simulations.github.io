@@ -4,7 +4,7 @@ import { getSiteConfig } from '@/lib/content'
 export function SiteFooter() {
   const site = getSiteConfig()
   const email = site.contact.email ?? 'sedscelestiasimulations@gmail.com'
-  const socials = site.socials ?? []
+  const socials = (site.socials ?? []).filter((s) => s && s.href && s.href !== '#')
   const at = email.lastIndexOf('@')
   const emailParts =
     at > 0 && at < email.length - 1
@@ -33,18 +33,20 @@ export function SiteFooter() {
               </span>
             ))}
           </a>
-          <div className="site-footer-socials">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                className="site-footer-social"
-                {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
+          {socials.length > 0 && (
+            <div className="site-footer-socials">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  className="site-footer-social"
+                  {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </footer>

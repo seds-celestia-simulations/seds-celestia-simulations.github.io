@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ScrollablePre } from './Scrollable'
 
 export function CodeBlock({
   filename,
@@ -17,7 +18,9 @@ export function CodeBlock({
         <span>{filename ?? ''}</span>
         <span>{language ?? ''}</span>
       </div>
-      <pre>{code ?? children}</pre>
+      <ScrollablePre hint="Scroll to see the full code →">
+        {code ?? children}
+      </ScrollablePre>
     </div>
   )
 }

@@ -36,12 +36,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <GlyphOffset />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.site-nav-mobile-list a');if(a){var d=a.closest('details');if(d)d.removeAttribute('open')}})",
-          }}
-        />
       </body>
     </html>
   )

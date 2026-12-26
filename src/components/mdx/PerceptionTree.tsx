@@ -1,3 +1,5 @@
+import { Scrollable } from './Scrollable'
+
 const G1 = Array.from({ length: 8 }, (_, i) => 45 + i * 90)
 
 function pair(values: number[]) {
@@ -24,10 +26,10 @@ const GATES: GateBox[] = [
 export function PerceptionTree() {
   return (
     <div className="mdx-component">
-      <div className="mdx-scroll">
+      <Scrollable className="mdx-scroll" hint="Scroll to see the full diagram →">
         <svg
           viewBox="0 0 720 322"
-          style={{ minWidth: 560 }}
+          style={{ minWidth: 720 }}
           role="img"
           aria-label="Perception tree of 8 gates reducing to 1"
         >
@@ -80,7 +82,7 @@ export function PerceptionTree() {
             </g>
           ))}
         </svg>
-      </div>
+      </Scrollable>
       <p className="mdx-cap">8 → 4 → 2 → 1</p>
     </div>
   )

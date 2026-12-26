@@ -1,3 +1,4 @@
+import { Scrollable } from './Scrollable'
 export function DataTable({
   columns,
   rows,
@@ -10,7 +11,7 @@ export function DataTable({
     typeof rows === 'string' ? (JSON.parse(rows) as (string | number)[][]) : rows
   return (
     <div className="mdx-component">
-      <div className="mdx-scroll">
+      <Scrollable className="mdx-scroll" hint="Scroll to see the full table →">
         <table>
           <tbody>
             <tr>
@@ -27,7 +28,7 @@ export function DataTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </Scrollable>
     </div>
   )
 }

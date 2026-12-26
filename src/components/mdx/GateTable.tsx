@@ -1,3 +1,4 @@
+import { Scrollable } from './Scrollable'
 const NAMES = [
   'FALSE', 'AND', 'a AND NOT b', 'a', 'NOT a AND b', 'b', 'XOR', 'OR',
   'NOR', 'XNOR', 'NOT b', 'a OR NOT b', 'NOT a', 'NOT a OR b', 'NAND', 'TRUE',
@@ -30,7 +31,7 @@ const CONTINUOUS = [
 export function GateTable() {
   return (
     <div className="mdx-component">
-      <div className="mdx-scroll">
+      <Scrollable className="mdx-scroll" hint="Scroll to see the full table →">
         <table>
           <tbody>
             <tr>
@@ -54,7 +55,7 @@ export function GateTable() {
             ))}
           </tbody>
         </table>
-      </div>
+      </Scrollable>
     </div>
   )
 }

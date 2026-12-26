@@ -1,3 +1,4 @@
+import { Scrollable } from './Scrollable'
 import { parseProp } from './helpers'
 
 type SeqStep = { from: string; to: string; msg: string; note?: string }
@@ -13,7 +14,7 @@ export function SeqFlow({
   const stepList = parseProp<SeqStep[]>(steps)
   return (
     <div className="mdx-component">
-      <div className="mdx-scroll">
+      <Scrollable className="mdx-scroll" hint="Scroll to see the full table →">
         <table>
           <tbody>
             <tr>
@@ -40,7 +41,7 @@ export function SeqFlow({
             ))}
           </tbody>
         </table>
-      </div>
+      </Scrollable>
     </div>
   )
 }

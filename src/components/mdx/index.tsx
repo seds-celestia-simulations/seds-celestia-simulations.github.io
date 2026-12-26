@@ -19,6 +19,7 @@ import { Callout } from './Callout'
 import { CodeBlock } from './CodeBlock'
 import { Gallery } from './Gallery'
 import { PerceptionTree } from './PerceptionTree'
+import { ScrollablePre } from './Scrollable'
 import { GateHeatmaps } from './GateHeatmaps'
 import { GateTable } from './GateTable'
 import { GateBars } from './GateBars'
@@ -74,5 +75,6 @@ export const mdxComponents: Record<string, React.ComponentType<any>> = {
   CodeBlock,
   Gallery,
   LineChart,
+  pre: ScrollablePre,
   h2: MdxH2,
 }
