@@ -1,0 +1,107 @@
+---
+title: Understanding NCA and DLCA
+date: 2026-10-28
+authors: [Bhuvanesh Reddy]
+team: Simulations
+topics: [Cellular automata, Differentiable logic]
+category: { label: Project, color: blue }
+summary: From neural cellular automata to differentiable logic gate automata.
+hero: { type: network, layers: [[150,310,470],[110,240,380,510],[310]] }
+---
+
+<Intro>Notes on Neural Cellular Automata (NCA) and Differentiable Logic Cellular Automata (DLCA): models on a grid where every cell holds a state that changes over time.</Intro>
+
+## Neural cellular automata
+
+In an ordinary cellular automaton every cell applies the same fixed rule $f$ to its neighbourhood $\mathcal{N}(i)$, the 3 × 3 block around and including it:
+
+$$
+s_i^{t+1} = f\left(\{s_j^t : j \in \mathcal{N}(i)\}\right)
+$$
+
+In NCA a neural network learns the rule $f_\theta$ and predicts a change added to the current state:
+
+$$
+s_i^{t+1} = s_i^t + f_\theta\left(\{s_j^t : j \in \mathcal{N}(i)\}\right)
+$$
+
+In Growing NCA each cell has 16 values: 4 RGBA and 12 hidden.
+
+### Sobel perception
+
+Each channel is convolved with a pair of fixed kernels that pick up horizontal and vertical change.
+
+<SobelKernels />
+
+$$
+(K * X)_{i,j} = \sum_{u=-1}^{1}\sum_{v=-1}^{1} K_{u,v}\,X_{i+u,\,j+v}
+$$
+
+Joining the results with the cell’s own state gives the perception vector, which goes to an MLP:
+
+$$
+\begin{aligned}
+p_i^t &= \mathrm{concat}\{s_i^t,\,(K_x * S^t)_i,\,(K_y * S^t)_i\} \\
+s_i^{t+1} &= s_i^t + \mathrm{MLP}(p_i^t)
+\end{aligned}
+$$
+
+With $C$ channels the grid’s perception has shape $H \times W \times 3C$. Sobel is not more powerful than concatenating neighbours, which an MLP could learn from. It is used because it has fewer inputs ($3C$ rather than $9C$), no learned parameters, and gradients help a cell locate itself.
+
+<Pipeline steps={['Sᵗ','Identity, Kx, Ky','Pᵗ','MLP','+ Sᵗ → Sᵗ⁺¹']} caption="One NCA step. Only the MLP is learned." />
+
+## Training
+
+Run the update for many steps and compare the colour channels of the final grid with a target $T$:
+
+$$
+\mathcal{L} = \frac{1}{HW}\sum_{i,j} \lVert I_{i,j} - T_{i,j} \rVert^2
+$$
+
+This is one number for the whole image; hidden channels are not compared. Gradients flow back through every step.
+
+## Differentiable logic cellular automata
+
+In DLCA each cell’s state is $n$ bits, $s \in \{0,1\}^n$, and perception is a network of learnable logic gates. For 1-bit cells, the centre bit is paired with each of 8 neighbours, then the outputs reduce 8 → 4 → 2 → 1.
+
+<PerceptionTree />
+
+Gates are binary and not differentiable, so during training each is a weighted mix of all 16 two-input functions:
+
+$$
+y = \sum_{k=1}^{16} p_k\, g_k(a,b)
+$$
+
+Each $g_k$ is a continuous version of a boolean function on $[0,1]$.
+
+<GateHeatmaps />
+
+Each gate has 16 parameters $\alpha$, turned into probabilities with a softmax:
+
+$$
+p_k = \frac{e^{\alpha_k}}{\sum_{j=1}^{16} e^{\alpha_j}}
+$$
+
+<GateTable />
+
+<GateBars />
+
+The perception output is joined with the state, $x_i^t = \mathrm{concat}\{s_i^t, p_i^t\}$, and a second gate network maps it to the next state. Some output bits are colour and the rest internal.
+
+<Pipeline steps={['Sᵗ bits','Perception gates','concat','Update gates','Sᵗ⁺¹ bits']} caption="One DLCA step." />
+
+Only each gate’s function is learned; the wiring is fixed. After training, each gate is set to its most likely function, so the rule becomes a real logic circuit.
+
+## Common mistakes
+
+- A normal CA replaces the state; the additive update belongs to NCA.
+- A colour needs 3 or 4 channels, not one.
+- Perception is computed over the whole grid and read at cell $i$.
+- A state in $\mathbb{R}^{16}$ is NCA, not a conventional CA.
+- The gate functions must be continuous, or there is no gradient.
+
+## References
+
+1. A. Mordvintsev, E. Randazzo, E. Niklasson, M. Levin. *Growing neural cellular automata.* Distill, 2020.
+2. F. Petersen, C. Borgelt, H. Kuehne, O. Deussen. *Deep differentiable logic gate networks.* NeurIPS, 2022.
+3. P. Miotti, E. Niklasson, E. Randazzo, A. Mordvintsev. *Differentiable logic cellular automata: from Game of Life to pattern generation.* Google Paradigms of Intelligence, 2025.

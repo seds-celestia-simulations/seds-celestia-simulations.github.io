@@ -1,13 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
+  trailingSlash: true,
+  images: { unoptimized: true },
+  allowedDevOrigins: ['127.0.0.1', '*.trycloudflare.com'],
 }
 
 export default nextConfig

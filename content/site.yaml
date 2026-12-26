@@ -1,0 +1,11 @@
+# Site-wide navigation and contact details
+defaultOpenYear: 2026
+contact:
+  email: sedscelestiasimulations@gmail.com
+socials:
+  - label: X
+    href: https://x.com/simulationsbpgc
+  - label: Instagram
+    href: https://www.instagram.com/simulations_bpgc
+  - label: Github
+    href: https://github.com/seds-celestia-simulations

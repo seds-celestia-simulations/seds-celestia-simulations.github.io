@@ -1,0 +1,59 @@
+---
+title: Tracing a model’s prediction
+date: 2026-12-22
+authors: [Simulations]
+team: Simulations
+topics: [Interpretability, Attribution graphs, Methods]
+category: { label: Methods, color: blue }
+summary: A small worked example of attribution graphs.
+draft: true
+hero: { type: network, layers: [[150,310,470],[110,240,380,510],[310]] }
+---
+
+<Intro>A small worked example of how attribution graphs connect input tokens, intermediate features, and a model’s output. The graph and values are illustrative.</Intro>
+
+A model’s answer can look like a single step. An attribution graph breaks it into parts, so we can ask which pieces of the input mattered and through which features their influence travelled.
+
+This note follows one short prompt, “Grass is …”, from its tokens to the word the model is most likely to say next.
+
+## Reading the graph
+
+For a single prompt, each arrow represents a contribution to a downstream feature or output. Follow the highlighted paths from the input tokens to the candidate prediction.
+
+<Figure caption="Figure 1. Three illustrative features contribute to the score for “green” in the prompt “Grass is …”. Line weight encodes contribution strength.">
+  <AttributionGraph
+    inputs={['Grass','is','…']}
+    features={[{name:'Plant context',value:0.62},{name:'Color relation',value:0.27},{name:'Completion cue',value:0.11}]}
+    output={{name:'green',value:1}} />
+</Figure>
+
+## Scoring a contribution
+
+In this toy model, each feature’s contribution is its activation multiplied by its weight. The sum, plus a baseline, gives the score for the candidate token.
+
+$$
+s = \sum_{i=1}^{n} w_i\, a_i + b
+$$
+
+<PullQuote>A large edge points to a strong contribution in this example. It does not, on its own, establish that the same feature matters on another prompt.</PullQuote>
+
+## Comparing features
+
+Sort contributions by strength to see how quickly the score adds up. Here, the first two features account for 89% of the illustrated total.
+
+<Figure caption="Figure 2. Cumulative share of the score as features are added, strongest first.">
+  <CumulativeChart values={[0,62,89,100]} />
+</Figure>
+
+<DataTable columns={['Rank','Feature','Contribution','Cumulative']}
+  rows={[['01','Plant context','+0.62','62%'],['02','Color relation','+0.27','89%'],['03','Completion cue','+0.11','100%']]} />
+
+## Outlook
+
+A graph like this is a hypothesis about one prompt. Before trusting it, a few checks are worth running:
+
+- Remove a feature and see whether the score moves as the graph predicts.
+- Try nearby prompts to see which paths survive.
+- Record what the graph leaves unexplained.
+
+<Reference>Format reference: Circuit Tracing, Transformer Circuits Thread, 2025.</Reference>

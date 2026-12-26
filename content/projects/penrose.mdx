@@ -1,22 +1,18 @@
 ---
-title: 'Penrose'
-description: 'Modular general-relativity framework for geodesic integration and real-time Schwarzschild ray tracing on CPU and GPU.'
-category: 'Physics'
-color: '#c8612a'
-date: 'Ongoing'
-status: 'Active'
-year: '2026'
-team:
-  - 'Harliv Singh'
-  - 'Anvay Shinde'
-  - 'Akshay Karuvathil'
-  - 'Aditya Melinkeri'
-  - 'Hardik Bisht'
+title: Penrose
+description: We built a black-hole ray tracer.
+accent: orange
+order: 1
+cover: /images/penrose/cover.png
+year: 2025–26
+people: [Harliv Singh, Anvay Shinde, Akshay Karuvathil, Aditya Melinkeri, Hardik Bisht]
 ---
 
 **Penrose** is a modular General Relativity framework for simulating and visualizing particle and photon trajectories in curved spacetime. It began as a Schwarzschild black-hole ray tracer and is growing into a general-purpose stack for relativistic spacetime simulation, geodesic integration, validation, and scientific visualization.
 
-![Interactive Schwarzschild visualization with accretion disk](/images/projects/penrose.png)
+<Figure caption="Interactive Schwarzschild visualization with accretion disk">
+  <Shot src="/images/penrose/cover.png" alt="Interactive Schwarzschild visualization with accretion disk" />
+</Figure>
 
 <KpiGrid items='[{"label":"Free-fall error","value":"<0.05%","hint":"vs analytic proper time"},{"label":"Invariant drift","value":"~10⁻⁶","hint":"E, L, norm @ 5e6 steps"},{"label":"State vector","value":"8D","hint":"(t,r,θ,φ) + 4-velocity"},{"label":"GPU steps / ray","value":"≤1000","hint":"fixed-step RK4 march"}]' />
 
@@ -28,8 +24,6 @@ team:
 - CPU reference physics pipeline for correctness
 - GPU real-time visualization via OpenGL / GLSL
 - Scientific benchmarking and validation against analytic constraints
-
-![Penrose dual-pipeline architecture infographic](/images/projects/penrose-pipeline.svg)
 
 ## Architecture
 
@@ -48,7 +42,10 @@ Penrose splits into two pipelines on purpose. Same physics story — two backend
 Spacetime is the analytic Schwarzschild metric in geometric units ($G = c = 1$). The line element is
 
 $$
-ds^2 = -\left(1 - \frac{r_s}{r}\right) dt^2 + \left(1 - \frac{r_s}{r}\right)^{-1} dr^2 + r^2 d\theta^2 + r^2 \sin^2\theta\, d\phi^2
+\begin{aligned}
+ds^2 &= -\left(1 - \frac{r_s}{r}\right) dt^2 + \left(1 - \frac{r_s}{r}\right)^{-1} dr^2 \\
+&\quad + r^2 d\theta^2 + r^2 \sin^2\theta\, d\phi^2
+\end{aligned}
 $$
 
 with horizon radius $r_s = 2M$. Light follows null geodesics ($ds^2 = 0$). Motion obeys the geodesic equation
@@ -62,8 +59,6 @@ The solver evolves an 8D state $\mathbf{S} = (t, r, \theta, \phi, u^t, u^r, u^\t
 Horizon capture, disk hits (SSBO particles), and skybox escape terminate each ray. Polar singularities use reflection boundary conditions; integration stops near $r \approx 1.1\,r_s$ to avoid horizon blow-up.
 
 ## Validation KPIs
-
-![Validation KPI board from CPU benchmarks](/images/projects/penrose-kpis.svg)
 
 CPU benchmarks include radial free-fall (relative error under $0.05\%$ vs analytic proper time) and circular-orbit invariant checks. Energy $E$, angular momentum $L$, and the geodesic norm stay within $\sim 10^{-6}$ drift over millions of steps at $dt = 0.01$.
 

@@ -1,0 +1,60 @@
+---
+title: Project Physarum
+date: 2026-10-31
+authors: [Panav Singh, Harshita Singh]
+team: Simulations
+topics: [Agent simulation, Emergence, GPU]
+category: { label: Project, color: green }
+summary: How slime-mould-like networks emerge from local rules.
+hero: { type: image, src: /images/posts/physarum/ring.webp, alt: Ring-shaped trail network }
+---
+
+<Intro>*Physarum polycephalum*, often called a slime mould, builds branching transport networks as it explores. This project looks at how similar patterns can arise from local interactions, with no central controlling algorithm.</Intro>
+
+## The idea
+
+Each particle senses trail intensity in front and to both sides, turns towards trails, and leaves more material as it moves. The trail spreads by diffusion and fades by decay. Together these make a feedback loop: paths used often grow stronger, while neglected paths weaken.
+
+The main use is studying self-organisation and how networks form on their own. It could lead to experiments in path optimisation and unconventional computing.
+
+<Figure caption="A network grown from a circular start.">
+  <Shot src="/images/posts/physarum/circle.webp" alt="A network grown from a circular start." />
+</Figure>
+
+<Figure caption="A network grown from a random start.">
+  <Shot src="/images/posts/physarum/random.webp" alt="A network grown from a random start." />
+</Figure>
+
+## Implementation
+
+The simulation uses Python, Pygame and ModernGL. Python handles setup and input, Pygame provides the window and interface, and ModernGL runs the compute shader that updates the simulation across thousands of GPU invocations, plus a fragment shader that draws it.
+
+### Particle initialisation
+
+Each particle has a 2D position and direction, stored as two arrays. Particles can be set up in several starting arrangements. Their data is sent to a GPU storage buffer, so they update in parallel without returning to Python each frame.
+
+### Sensing and movement
+
+Each particle samples the trail at three points: front, front-left and front-right. Each sensor reads a square area. Sensor distance, angle and area size decide how the particle reacts, and it turns when a side reads stronger than the front. Opposite edges are connected, so particles and sensors that leave one side return on the other.
+
+### Deposit, diffusion and decay
+
+After moving, each particle deposits trail. Atomic addition keeps every deposit even when many particles share a pixel. Diffusion mixes each pixel with its 3 × 3 average by an adjustable strength, and decay removes about 5% of the trail each update.
+
+### GPU passes
+
+Each frame runs two compute passes: one over pixels for diffusion and decay, one over particles for sensing, movement and deposit. Two triangles cover the screen, and the fragment shader turns trail values into brightness.
+
+## Maze mode
+
+The maze has wall and open cells. After generating it, the program opens extra walls to create loops, sets one open cell as the entrance and picks another at random as food. Every tick, each particle rotates slightly at random, compares the trail in front and to both sides, and turns towards a strong side trail. If a move would hit a wall, it checks neighbouring open cells. It then moves and deposits, and a second pass diffuses and decays the trail.
+
+Local movement can leave some paths brighter than others, but the program gives particles no information about the food or the best route.
+
+<Figure caption="Trails filling a generated maze.">
+  <Shot src="/images/posts/physarum/maze.webp" alt="Trails filling a generated maze." />
+</Figure>
+
+## Limitations and future work
+
+This is a model: the particles follow simple rules and do not reproduce the organism’s biology. There are no food sources in the open mode, no obstacles, growth, reproduction or collision rules, and several particles can occupy one place. Trail values are stored as integers, so rounding can erase small changes from diffusion.
