@@ -58,10 +58,55 @@
   src: local("Helvetica Neue Bold"),
     url("/fonts/texgyreheros-bold.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Bitcount Prop Double";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bitcount-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plexmono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plexmono-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/plexmono-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+}
 
 :root {
   color-scheme: dark;
   --font-body: "Helvetica Neue", "TeX Gyre Heros", Helvetica, Arial, sans-serif;
+  --font-bitcount: "Bitcount Prop Double";
+  --font-plex-mono: "IBM Plex Mono";
+  --font-inter: "Inter";
 }
 
 * {
