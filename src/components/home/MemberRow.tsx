@@ -70,7 +70,9 @@ export function MemberRow({ member, open, hidden, index }: Props) {
           className="member-identity"
           title={label}
           aria-label={label}
-          onClick={() => setTrayOpen((v) => !v)}
+          onClick={() => {
+            if (open) setTrayOpen((v) => !v)
+          }}
         >
           <span ref={pillWrapRef} className="member-name-pill-wrap">
             <span className="member-name">{member.name}</span>

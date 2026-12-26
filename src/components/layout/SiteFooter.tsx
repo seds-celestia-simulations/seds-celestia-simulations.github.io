@@ -22,7 +22,7 @@ export function SiteFooter() {
             color="var(--green)"
             box={{ width: 52, height: 72 }}
             className="pixel-heading-footer"
-            style={{ width: '100%', height: 96 }}
+            style={{ width: '100%' }}
           />
         </div>
         <div className="site-footer-line">

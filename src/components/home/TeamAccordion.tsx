@@ -24,6 +24,7 @@ export function TeamAccordion({
   const fallback = years[0]?.year
   const initial = years.some((y) => y.year === defaultOpenYear) ? defaultOpenYear : fallback
   const [openYear, setOpenYear] = useState<number | undefined>(initial)
+  const LabelTag = headingAs === 'h1' ? 'h2' : 'h3'
   const anchorRef = useRef<{ el: HTMLElement; top: number } | null>(null)
 
   const selectYear = (year: number, blockEl: HTMLElement | null) => {
@@ -119,28 +120,45 @@ export function TeamAccordion({
                 aria-label={`${year.year} team`}
               >
                 <div className="team-column team-column-core">
-                  <span className="team-column-label">Core</span>
-                  {year.core.map((member, i) => (
+                  <LabelTag className="team-column-label">Core</LabelTag>
+                  {year.core.slice(0, 3).map((member, i) => (
                     <MemberRow
                       key={`${member.name}-${i}`}
                       member={member}
                       open={open}
-                      hidden={hiddenRows && i >= 3}
+                      hidden={false}
                       index={i}
                     />
                   ))}
+                  <div className="team-core-extra">
+                    <div className="team-core-extra-inner">
+                      {year.core.slice(3).map((member, i) => (
+                        <MemberRow
+                          key={`${member.name}-${i + 3}`}
+                          member={member}
+                          open={open}
+                          hidden={!open}
+                          index={i + 3}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 </div>
                 <div className="team-column team-column-crew">
-                  <span className="team-column-label">Crew</span>
-                  {year.crew.map((member, i) => (
-                    <MemberRow
-                      key={`${member.name}-${i}`}
-                      member={member}
-                      open={open}
-                      hidden={hiddenRows && i >= 3}
-                      index={i}
-                    />
-                  ))}
+                  <div className="team-column-clip">
+                    <div className="team-column-inner">
+                      <LabelTag className="team-column-label">Crew</LabelTag>
+                      {year.crew.map((member, i) => (
+                        <MemberRow
+                          key={`${member.name}-${i}`}
+                          member={member}
+                          open={open}
+                          hidden={hiddenRows && i >= 3}
+                          index={i}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
