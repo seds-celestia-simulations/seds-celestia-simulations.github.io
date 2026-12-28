@@ -1,10 +1,47 @@
 ---
 title: DiffLogic
-description: We’re building differentiable logic networks.
+description: Differentiable logic gate networks for cellular automata.
 accent: blue
 order: 2
 ---
 
-{/* TODO: add full project detail body. */}
+**DiffLogic** explores differentiable logic gate networks: networks whose computation is made of logic gates, trained by making the gates continuous during optimisation and collapsing them back to discrete logic after training. The core idea comes from Petersen et al., [*Deep Differentiable Logic Gate Networks*](https://arxiv.org/abs/2210.08277) (NeurIPS 2022).
 
-TODO: add a description of the DiffLogic project.
+Instead of weighted sums and nonlinear activations, a logic gate network wires inputs through two-input boolean functions. During training each gate is represented as a soft mixture over the 16 possible two-input gates, so gradients can flow through the circuit; at inference each gate is fixed to its most likely boolean function, giving a fast, discrete logic circuit.
+
+## Differentiable logic cellular automata
+
+In DLCA each cell’s state is $n$ bits, $s \in \{0,1\}^n$, and perception is a network of learnable logic gates. For 1-bit cells, the centre bit is paired with each of 8 neighbours, then the outputs reduce 8 → 4 → 2 → 1.
+
+<PerceptionTree />
+
+Gates are binary and not differentiable, so during training each is a weighted mix of all 16 two-input functions:
+
+$$
+y = \sum_{k=1}^{16} p_k\, g_k(a,b)
+$$
+
+Each $g_k$ is a continuous version of a boolean function on $[0,1]$.
+
+<GateHeatmaps />
+
+Each gate has 16 parameters $\alpha$, turned into probabilities with a softmax:
+
+$$
+p_k = \frac{e^{\alpha_k}}{\sum_{j=1}^{16} e^{\alpha_j}}
+$$
+
+<GateTable />
+
+<GateBars />
+
+The perception output is joined with the state, $x_i^t = \mathrm{concat}\{s_i^t, p_i^t\}$, and a second gate network maps it to the next state. Some output bits are colour and the rest internal.
+
+<Pipeline steps={['Sᵗ bits','Perception gates','concat','Update gates','Sᵗ⁺¹ bits']} caption="One DLCA step." />
+
+Only each gate’s function is learned; the wiring is fixed. After training, each gate is set to its most likely function, so the rule becomes a real logic circuit.
+
+## References
+
+1. F. Petersen, C. Borgelt, H. Kuehne, O. Deussen. [*Deep Differentiable Logic Gate Networks.*](https://arxiv.org/abs/2210.08277) NeurIPS, 2022. arXiv:2210.08277.
+2. P. Miotti, E. Niklasson, E. Randazzo, A. Mordvintsev. *Differentiable Logic Cellular Automata: From Game of Life to Pattern Generation.* Google Paradigms of Intelligence, 2025.
