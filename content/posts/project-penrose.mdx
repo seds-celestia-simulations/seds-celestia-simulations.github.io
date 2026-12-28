@@ -6,7 +6,7 @@ team: Simulations
 topics: [General relativity, Ray tracing, GPU]
 category: { label: Project, color: orange }
 summary: A CPU and GPU framework that integrates null geodesics for black-hole ray tracing.
-hero: { type: image, src: /images/penrose/penrose-disk-fixed.png, alt: Black hole with accretion disk }
+hero: { type: image, src: /images/penrose/cover.jpg, alt: Black hole with accretion disk }
 ---
 
 Weak-field lensing tricks break down near a black hole. Photon spheres, infinite-order Einstein rings, and horizon capture need the full geodesic equation — not a deflection-angle shortcut. **Penrose** is our answer: a modular GR framework that integrates those geodesics on CPU for science, and on GPU for interactive visualization.
@@ -14,7 +14,7 @@ Weak-field lensing tricks break down near a black hole. Photon spheres, infinite
 Built by **Harliv Singh**, **Anvay Shinde**, **Akshay Karuvathil**, **Aditya Melinkeri**, and **Hardik Bisht**.
 
 <Figure caption="Schwarzschild render with accretion disk">
-  <Shot src="/images/penrose/penrose-disk-fixed.png" alt="Schwarzschild render with accretion disk" />
+  <Shot src="/images/penrose/cover.jpg" alt="Schwarzschild render with accretion disk" />
 </Figure>
 
 <KpiGrid items='[{"label":"Free-fall error","value":"<0.05%","hint":"τ_num vs τ_analytic"},{"label":"Invariant drift","value":"~10⁻⁶","hint":"E, L, norm @ 5e6 steps"},{"label":"Memory","value":"<50 MB","hint":"procedural + SSBO"},{"label":"Horizon cutoff","value":"1.1 rs","hint":"avoid (r−rs) blow-up"}]' />
